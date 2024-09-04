@@ -24,6 +24,25 @@ header{
 #addBook{
     position:fixed;
     right:5%;
-    top:5%;
-    
+    top:5%;  
+}
+form{
+margin-top: 2%;
+margin-left: 35%;
+width:30%;
+input,label{
+    margin: 2%;
+}
+top:10%;
+text-align: left;
+border: 2px solid black;
+line-height: 20px;
+}
+#submitbutton{
+   position: relative;
+   left: 40%;
+   margin-bottom: 2%;
+}
+h1{
+    text-align: center;
 }

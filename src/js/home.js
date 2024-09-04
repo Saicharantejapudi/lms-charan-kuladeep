@@ -2,8 +2,8 @@
 
 
 document.addEventListener('DOMContentLoaded', function () {
-  const books = {
-    book: [{ Name : 'The Lord of the Rings: The Two Towers', PublishedYear: '1954', Author: 'J.R.R. Tolkien', Genre: 'fantasy' },
+  let data = {
+    books: [{ Name : 'The Lord of the Rings: The Two Towers', PublishedYear: '1954', Author: 'J.R.R. Tolkien', Genre: 'fantasy' },
     { Name : 'The Lord of the Rings: The Fellowship of the Ring', PublishedYear: '1954', Author: 'J.R.R. Tolkien', Genre: 'fantasy' },
     { Name : 'Harry Potter and the Sorcerer`s Stone', PublishedYear: '1997', Author: 'J.K. Rowling', Genre: 'fantasy' },
     { Name : 'Harry Potter and the Chamber of Secrets', PublishedYear: '1998', Author: 'J.K. Rowling', Genre: 'fantasy' },
@@ -15,24 +15,46 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   const container = document.getElementById('container');
-  submiter(books, container);
+  const form =document.querySelector('form');
+  form.style.display = 'none';
+  submiter(data, container);
   const addBook = document.querySelector('#addBook');
-  addBook.addEventListener('click', addNewBook );
+  addBook.addEventListener('click',() =>{addNewBook(container, form, data)});
 });
 
-const addNewBook = () =>{
+const addNewBook = (container, form, data) =>{
+  container.style.display = 'none';
+  form.style.display = 'block';
+  const name = document.querySelector('#name');
+  const publishedYear = document.querySelector('#publishyear');
+  const genre = document.querySelector('#genre');
+  const author = document.querySelector('#author');
+  const submit = document.querySelector('#submitbutton');
   
+  submit.addEventListener('click', () => {addedTheBook(form, container,author,name,publishedYear,genre,data)});
 };
+const addedTheBook = (form, container,author,name,publishedYear,genre,data) => {
+  event.preventDefault();
+  const temp  = {Name :name.value ,PublishedYear :publishedYear.value,Author :author.value, Genre :genre.value};
+  console.log(temp);
+  data.books.push(temp);
+  submiter(data, container);
+  container.style.display = 'block';
+  form.style.display = 'none';
+}
 
-const submiter = function (books, container) {
-  const keys = Object.keys(books);
-  for (let index = 0; index < books[keys].length; index++) {
-    const book = books[keys][index];
+const submiter = function (data, container) {
+  console.log(data)
+  container.innerText = '';
+  console.log(container);
+  const keys = Object.keys(data);
+  for (let index = 0; index < data[keys].length; index++) {
+    const books = data[keys][index];
     const content = document.createElement('div');
     content.className = 'content';
-    let tempKeys = Object.keys(book);
+    let tempKeys = Object.keys(books);
     for (const element of tempKeys) {
-      let text = book[element];
+      let text = books[element];
       const pTag = document.createElement('p');
       pTag.innerText = element + ' : ' + text;
       content.append(pTag);
