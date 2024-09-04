@@ -7,7 +7,7 @@
 |- src/
 |  |- images/
 |  |  |- one.png
-|  |  |- two.jp
+|  |  |- two.jpg
 |  |- js/
 |  |  |- one.js
 |  |  |- two.js
@@ -16,4 +16,5 @@
 |  |  |- two.css
 |  |- all other html files
 ```
+
 - Keep the UI clean, remember the feedback given so far and follow
