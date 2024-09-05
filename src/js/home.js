@@ -1,17 +1,16 @@
 'use strict';
 let check;
-// let data = {
-//   books: [ 'Name: The Lord of the Rings: The Two Towers', 'PublishedYear: 1954', 'Author: J.R.R. Tolkien', 'Genre: fantasy' ],
-//   [' Name: The Lord of the Rings: The Fellowship of the Ring', 'PublishedYear: 1954', 'Author: J.R.R. Tolkien', 'Genre: fantasy' ],
-//   [ Name: 'Harry Potter and the Sorcerer`s Stone', PublishedYear: '1997', Author: 'J.K. Rowling', Genre: 'fantasy' },
-//   { Name: 'Harry Potter and the Chamber of Secrets', PublishedYear: '1998', Author: 'J.K. Rowling', Genre: 'fantasy' },
-//   { Name: '1984', PublishedYear: '1949', Author: 'George Orwell', Genre: 'history' },
-//   { Name: ' Animal Farm ', PublishedYear: '1945', Author: 'George Orwell', Genre: 'history' },
-//   { Name: ' Don Quixote', PublishedYear: '1605', Author: 'Miguel de Cervantes', Genre: 'comedy' },
-//   { Name: ' The Three Musketeers ', PublishedYear: '1844', Author: 'Alexandre Dumas ', Genre: 'Adventure' },
-//   { Name: ' The Count of Monte Cristo', PublishedYear: '1844', Author: 'Alexandre Dumas ', Genre: 'Adventure' }]
-// };
+
 let csvData = `Name,Published Year,Genre,Author
+The Lord of the Rings: The Two Towers,1954,fantasy, J.R.R. Tolkien
+The Lord of the Rings: The Fellowship of the Ring,1954,fantasy, J.R.R. Tolkien
+Harry Potter and the Sorcerer's Stone,1997,fantasy, J.K. Rowling
+Harry Potter and the Chamber of Secrets,1998,fantasy,J.K. Rowling
+1984,1949, history , George Orwell
+Animal Farm ,1945,history,  George Orwell
+Don Quixote,1605,comedy, Miguel de Cervantes
+The Three Musketeers,1844,Adventure ,Alexandre Dumas
+The Count of Monte Cristo,1844,Adventure,Alexandre Dumas 
 The Lord of the Rings: The Two Towers,1954,Fantasy,J.R.R. Tolkien
 The Three Musketeers,1844,Adventure,Alexandre Dumas
 The Count of Monte Cristo,1844,Adventure,Alexandre Dumas
@@ -190,7 +189,7 @@ The Plague,1947,History,Albert Camus
 The Tale of Genji,1021,History,Murasaki Shikibu
 The Complete Maus,1991,History,Art Spiegelman
 The Road to Serfdom,1944,History,Friedrich Hayek
-"Guns, Germs, and Steel",1997,History,Jared Diamond
+"Guns & Germs and Steel",1997,History,Jared Diamond
 Sapiens: A Brief History of Humankind,2011,History,Yuval Noah Harari
 Homo Deus: A Brief History of Tomorrow,2015,History,Yuval Noah Harari
 The Left Hand of Darkness,1969,Fantasy,Ursula K. Le Guin
@@ -217,20 +216,18 @@ The Wheel of Time: The Eye of the World,1990,Fantasy,Robert Jordan
 The Wheel of Time: The Great Hunt,1990,Fantasy,Robert Jordan
 The Wheel of Time: The Dragon Reborn,1991,Fantasy,Robert Jordan
 The Wheel of Time: The Shadow Rising,1992,Fantasy,Robert Jordan`;
+const keys = ['Name','Published Year','Genre','Author'];
 
 document.addEventListener('DOMContentLoaded', function () {
-
-
   const container = document.getElementById('container');
   addData(container);
   const form = document.querySelector('form');
   form.style.display = 'none';
-  //submiter(data, container);
   const addBook = document.querySelector('#addBook');
-  addBook.addEventListener('click', () => { addNewBook(container, form, data) });
+  addBook.addEventListener('click', () => { newBookDetails(container, form) });
 });
 
-const addNewBook = (container, form, data) => {
+const newBookDetails = (container, form) => {
   form.style.display = 'block';
   container.style.display = 'none';
   const name = document.querySelector('#name');
@@ -239,44 +236,40 @@ const addNewBook = (container, form, data) => {
   const author = document.querySelector('#author');
   const submit = document.querySelector('#submitbutton');
   check = true;
-  submit.addEventListener('click', (event) => { addedTheBook(form, container, author, name, publishedYear, genre, data, event) });
+  submit.addEventListener('click', (event) => { addNewBook(form, container, author, name, publishedYear, genre, event) });
 };
-const addedTheBook = (form, container, author, name, publishedYear, genre, data, event) => {
+const addNewBook = (form, container, author, name, publishedYear, genre, event) => {
   if (check) {
+    check = false;
     event.preventDefault();
     if (name.value === '' || publishedYear.value === '' || author.value === '' || genre.value === '') {
       alert('Please fill in all fields');
       return;
     }
-    const newBook = { Name: name.value, PublishedYear: publishedYear.value, Author: author.value, Genre: genre.value };
-    data.books.push(newBook);
-    submiter(data, container);
+    const newBook = [name.value, publishedYear.value, author.value, genre.value];
+    console.log(newBook);
+    displayNewBookData(newBook);
     container.style.display = 'flex';
     form.style.display = 'none';
-    check = false;
   }
 };
 
-const submiter = function (data, container) {
-  container.innerText = '';
-  const keys = Object.keys(data);
-  for (let index = 0; index < data[keys].length; index++) {
-    const books = data[keys][index];
-    const content = document.createElement('div');
-    content.className = 'content';
-    let tempKeys = Object.keys(books);
-    for (const element of tempKeys) {
-      let text = books[element];
-      const pTag = document.createElement('p');
-      pTag.innerText = element + ' : ' + text;
-      content.append(pTag);
-      content.style.border = '2px solid black';
-    }
-    container.append(content);
+const displayNewBookData = (newBook) => {
+  let content = document.createElement('div');
+  content.className = 'content';
+  for(let index = 0; index <newBook.length; index++) {
+    const pTag = document.createElement('p');
+    if(keys[index] !== 'Name'){
+    pTag.innerText = keys[index] + ' : ';
+    pTag.innerText += newBook[index];
+  } else {
+    pTag.innerText = newBook[index];
   }
-  document.body.append(container);
-  container.style.display = 'flex';
-};
+    content.append(pTag);
+    content.style.border = '2px solid black';
+  }
+  container.append(content);
+}
 
 const addData = (container) => {
   let bookData = [];
@@ -287,28 +280,25 @@ const addData = (container) => {
     bookData = line[index].split(',');
     let tempObject;
     for (let counter = 0; counter < bookData.length; counter++) {
+      if(keys[counter] === 'Name') {
+        tempObject = ` ${bookData[counter]}`;
+      } else {
        tempObject = `${keys[counter]} : ${bookData[counter]}`;
+      }
       bookArray[counter] = tempObject;
     } 
-   console.log(bookArray);
-    
-   submitTwo(container, bookArray);
-    
+   loadData(container, bookArray);
   }
 };
 
-const submitTwo = (container, bookArray) =>{
+const loadData = (container, bookArray) =>{
   let content = document.createElement('div');
   content.className = 'content';
   for(let index = 0; index <bookArray.length; index++) {
     const pTag = document.createElement('p');
     pTag.innerText = bookArray[index];
     content.append(pTag);
-    //console.log(pTag)
     content.style.border = '2px solid black';
-
   }
   container.append(content);
-  console.log(content);
-  console.log(container)
-}
+};
