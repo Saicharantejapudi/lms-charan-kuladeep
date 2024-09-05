@@ -217,6 +217,10 @@ The Wheel of Time: The Great Hunt,1990,Fantasy,Robert Jordan
 The Wheel of Time: The Dragon Reborn,1991,Fantasy,Robert Jordan
 The Wheel of Time: The Shadow Rising,1992,Fantasy,Robert Jordan`;
 const keys = ['Name', 'Published Year', 'Genre', 'Author'];
+const img = document.createElement('img');
+img.setAttribute('src', 'src/images/default-image.jpeg');
+console.log(img);
+
 
 document.addEventListener('DOMContentLoaded', function () {
   const container = document.getElementById('container');
@@ -300,6 +304,7 @@ const loadData = (container, bookArray) => {
   const availabialityText = document.createElement('span');
   availabialityText.innerText = 'This book is avliable';
   content.className = 'content';
+   content.appendChild(img);
   for (let index = 0; index < bookArray.length; index++) {
     const pTag = document.createElement('p');
     pTag.innerText = bookArray[index];
