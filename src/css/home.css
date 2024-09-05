@@ -35,6 +35,10 @@ header {
     position: fixed;
     right: 5%;
     top: 5%;
+    background-color: transparent;
+    border: 2px solid white;
+    font-size: larger;
+    color: white;
 }
 
 form {
@@ -56,11 +60,19 @@ form {
     position: relative;
     left: 40%;
     margin-bottom: 2%;
+    background-color: transparent;
 }
 
 h1 {
     text-align: center;
 }
 body{
-   background-color: rgb(186, 186, 186);
+   background-color: rgb(255, 255, 255);
+   font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+span{
+    display: block;
+    margin-bottom: 15px;
+    color: green;
 }

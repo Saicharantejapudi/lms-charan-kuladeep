@@ -216,7 +216,7 @@ The Wheel of Time: The Eye of the World,1990,Fantasy,Robert Jordan
 The Wheel of Time: The Great Hunt,1990,Fantasy,Robert Jordan
 The Wheel of Time: The Dragon Reborn,1991,Fantasy,Robert Jordan
 The Wheel of Time: The Shadow Rising,1992,Fantasy,Robert Jordan`;
-const keys = ['Name','Published Year','Genre','Author'];
+const keys = ['Name', 'Published Year', 'Genre', 'Author'];
 
 document.addEventListener('DOMContentLoaded', function () {
   const container = document.getElementById('container');
@@ -257,17 +257,21 @@ const addNewBook = (form, container, author, name, publishedYear, genre, event) 
 const displayNewBookData = (newBook) => {
   let content = document.createElement('div');
   content.className = 'content';
-  for(let index = 0; index <newBook.length; index++) {
+  const availabialityText = document.createElement('span');
+  availabialityText.innerText = 'This book is avliable';
+  for (let index = 0; index < newBook.length; index++) {
     const pTag = document.createElement('p');
-    if(keys[index] !== 'Name'){
-    pTag.innerText = keys[index] + ' : ';
-    pTag.innerText += newBook[index];
-  } else {
-    pTag.innerText = newBook[index];
-  }
+    if (keys[index] !== 'Name') {
+      pTag.innerText = keys[index] + ' : ';
+      pTag.innerText += newBook[index];
+    } else {
+      pTag.innerText = newBook[index];
+    }
     content.append(pTag);
     content.style.border = '2px solid black';
   }
+  content.append(availabialityText);
+  availabiality(content, availabialityText);
   container.append(content);
 }
 
@@ -276,29 +280,61 @@ const addData = (container) => {
   let bookArray = [];
   const line = csvData.split('\n');
   const keys = line[0].split(',');
-  for (let index = 1; index <line.length; index++){
+  for (let index = 1; index < line.length; index++) {
     bookData = line[index].split(',');
     let tempObject;
     for (let counter = 0; counter < bookData.length; counter++) {
-      if(keys[counter] === 'Name') {
+      if (keys[counter] === 'Name') {
         tempObject = ` ${bookData[counter]}`;
       } else {
-       tempObject = `${keys[counter]} : ${bookData[counter]}`;
+        tempObject = `${keys[counter]} : ${bookData[counter]}`;
       }
       bookArray[counter] = tempObject;
-    } 
-   loadData(container, bookArray);
+    }
+    loadData(container, bookArray);
   }
 };
 
-const loadData = (container, bookArray) =>{
+const loadData = (container, bookArray) => {
   let content = document.createElement('div');
+  const availabialityText = document.createElement('span');
+  availabialityText.innerText = 'This book is avliable';
   content.className = 'content';
-  for(let index = 0; index <bookArray.length; index++) {
+  for (let index = 0; index < bookArray.length; index++) {
     const pTag = document.createElement('p');
     pTag.innerText = bookArray[index];
     content.append(pTag);
     content.style.border = '2px solid black';
   }
+  content.append(availabialityText);
+  availabiality(content, availabialityText);
   container.append(content);
+
 };
+
+const availabiality = function (content, availabialityText) {
+  const avaialbleButton = document.createElement('button');
+  avaialbleButton.className = 'avaialble';
+  avaialbleButton.innerText = 'Lend';
+  avaialbleButton.addEventListener('click', function () { isAvailable(content, availabialityText, avaialbleButton) });
+  content.append(avaialbleButton);
+}
+
+const isAvailable = function (content, availabialityText, avaialbleButton) {
+  avaialbleButton.style.display = 'none';
+  const returnButton = document.createElement('button');
+  returnButton.className = 'return';
+  returnButton.innerText = 'Return';
+  content.append(returnButton);
+  availabialityText.innerText = 'This book is not available';
+  availabialityText.style.color = 'red';
+  returnButton.addEventListener('click', function () {
+    returnButton.style.display = 'none';
+    avaialbleButton.style.display = 'block';
+    availabialityText.innerText = 'This book is available';
+    availabialityText.style.color = 'green';
+  })
+
+
+};
+
