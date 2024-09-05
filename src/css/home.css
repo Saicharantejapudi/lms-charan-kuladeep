@@ -12,8 +12,14 @@
     }
 
     border-color: green;
-    color: white;
-    background-color: rgb(28, 28, 28);
+    color: rgb(11, 11, 11);
+    background-color: rgb(249, 248, 248);
+
+    img{
+        position: static;
+        left:19%;
+        /* overflow: hidden; */
+    }
 }
 
 
@@ -60,18 +66,18 @@ form {
     border: 2px solid black;
     line-height: 20px;
     border-color: green;
-    color: white;
-    background-color: rgb(28, 28, 28);
+    color: rgb(12, 12, 12);
+    background-color: rgb(255, 255, 255);
 }
 
 #submitbutton {
     position: relative;
-    left: 40%;
+    left: 30%;
     margin-bottom: 2%;
     background-color: transparent;
-    border: 2px solid white;
+    border: 2px solid rgb(0, 0, 0);
     font-size: larger;
-    color: white;
+    color: rgb(0, 0, 0);
 }
 
 h1 {
@@ -87,4 +93,13 @@ span {
     display: block;
     margin-bottom: 15px;
     color: green;
+}
+
+#backButton{
+    position: relative;
+    left: 30%;
+    background-color: transparent;
+    border: 2px solid rgb(0, 0, 0);
+    font-size: larger;
+    color: rgb(0, 0, 0);
 }

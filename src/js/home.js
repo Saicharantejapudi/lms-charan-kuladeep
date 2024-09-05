@@ -217,9 +217,7 @@ The Wheel of Time: The Great Hunt,1990,Fantasy,Robert Jordan
 The Wheel of Time: The Dragon Reborn,1991,Fantasy,Robert Jordan
 The Wheel of Time: The Shadow Rising,1992,Fantasy,Robert Jordan`;
 const keys = ['Name', 'Published Year', 'Genre', 'Author'];
-const img = document.createElement('img');
-img.setAttribute('src', 'src/images/default-image.jpeg');
-console.log(img);
+
 
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -239,7 +237,12 @@ const newBookDetails = (container, form) => {
   const genre = document.querySelector('#genre');
   const author = document.querySelector('#author');
   const submit = document.querySelector('#submitbutton');
+  const back = document.querySelector('#backButton');
   check = true;
+  back.addEventListener('click',function(){
+   form.style.display ='none';
+   container.style.display = 'flex';
+  });
   submit.addEventListener('click', (event) => { addNewBook(form, container, author, name, publishedYear, genre, event) });
 };
 const addNewBook = (form, container, author, name, publishedYear, genre, event) => {
@@ -261,6 +264,9 @@ const addNewBook = (form, container, author, name, publishedYear, genre, event) 
 const displayNewBookData = (newBook) => {
   let content = document.createElement('div');
   content.className = 'content';
+  const img = document.createElement('img');
+  img.setAttribute('src', 'src/images/default-image.jpeg');
+  content.append(img)
   const availabialityText = document.createElement('span');
   availabialityText.innerText = 'This book is avliable';
   for (let index = 0; index < newBook.length; index++) {
@@ -301,10 +307,13 @@ const addData = (container) => {
 
 const loadData = (container, bookArray) => {
   let content = document.createElement('div');
+  const img = document.createElement('img');
+img.setAttribute('src', 'src/images/default-image.jpeg');
+content.append(img)
   const availabialityText = document.createElement('span');
   availabialityText.innerText = 'This book is avliable';
   content.className = 'content';
-   content.appendChild(img);
+  //  content.appendChild(img);
   for (let index = 0; index < bookArray.length; index++) {
     const pTag = document.createElement('p');
     pTag.innerText = bookArray[index];
