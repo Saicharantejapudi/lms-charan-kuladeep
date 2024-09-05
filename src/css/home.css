@@ -34,8 +34,8 @@ form {
     margin-top: 2%;
     margin-left: 35%;
     width: 30%;
-
-    input, label {
+    input,
+    label {
         margin: 2%;
     }
 
