@@ -15,10 +15,10 @@
     color: rgb(11, 11, 11);
     background-color: rgb(249, 248, 248);
 
-    img{
+    /* img {
         position: static;
-        left:19%;
-    }
+        left: 19%;
+    } */
 }
 
 
@@ -55,9 +55,11 @@ form {
     margin-left: 35%;
     width: 30%;
 
-    input, label {
+    input,
+    label {
         margin: 2%;
     }
+
     top:10%;
     text-align: left;
     border: 2px solid black;
@@ -92,11 +94,21 @@ span {
     color: green;
 }
 
-#backButton{
+#backButton {
     position: relative;
     left: 30%;
     background-color: transparent;
     border: 2px solid rgb(0, 0, 0);
+    font-size: larger;
+    color: rgb(0, 0, 0);
+}
+
+.content button{
+    position: relative;
+    margin-bottom: 2%;
+    background-color: transparent;
+    border: 2px solid rgb(0, 0, 0);
+    border-radius: 9px;
     font-size: larger;
     color: rgb(0, 0, 0);
 }

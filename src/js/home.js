@@ -236,9 +236,9 @@ const newBookDetails = (container, form) => {
   const submit = document.querySelector('#submitbutton');
   const back = document.querySelector('#backButton');
   check = true;
-  back.addEventListener('click',function(){
-   form.style.display ='none';
-   container.style.display = 'flex';
+  back.addEventListener('click', function () {
+    form.style.display = 'none';
+    container.style.display = 'flex';
   });
   submit.addEventListener('click', (event) => { addNewBook(form, container, author, name, publishedYear, genre, event) });
 };
@@ -262,9 +262,9 @@ const addNewBook = (form, container, author, name, publishedYear, genre, event) 
 const displayNewBookData = (newBook) => {
   let content = document.createElement('div');
   content.className = 'content';
-  const img = document.createElement('img');
-  img.setAttribute('src', 'src/images/default-image.jpeg');
-  content.append(img)
+  // const img = document.createElement('img');
+  // img.setAttribute('src', 'src/images/default-image.jpeg');
+  // content.append(img)
   const availabialityText = document.createElement('span');
   availabialityText.innerText = 'This book is avliable';
   for (let index = 0; index < newBook.length; index++) {
@@ -305,9 +305,9 @@ const addData = (container) => {
 
 const loadData = (container, bookArray) => {
   let content = document.createElement('div');
-  const img = document.createElement('img');
-img.setAttribute('src', 'src/images/default-image.jpeg');
-content.append(img)
+  //   const img = document.createElement('img');
+  // img.setAttribute('src', 'src/images/default-image.jpeg');
+  // content.append(img)
   const availabialityText = document.createElement('span');
   availabialityText.innerText = 'This book is avliable';
   content.className = 'content';
@@ -328,7 +328,7 @@ const availabiality = function (content, availabialityText) {
   avaialbleButton.innerText = 'Lend';
   avaialbleButton.addEventListener('click', function () { isAvailable(content, availabialityText, avaialbleButton) });
   content.append(avaialbleButton);
-}
+};
 
 const isAvailable = function (content, availabialityText, avaialbleButton) {
   avaialbleButton.style.display = 'none';
