@@ -1,5 +1,8 @@
 'use strict';
 let check;
+  //   const img = document.createElement('img');
+  // img.setAttribute('src', 'src/images/default-image.jpeg');
+  // content.append(img)
 let csvData = `Name,Published Year,Genre,Author
 The Lord of the Rings: The Two Towers,1954,fantasy, J.R.R. Tolkien
 The Lord of the Rings: The Fellowship of the Ring,1954,fantasy, J.R.R. Tolkien
@@ -227,26 +230,26 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 const newBookDetails = (container, form) => {
-formDisplay(form,container);
+  formDisplay(form, container);
   const name = document.querySelector('#name');
   const publishedYear = document.querySelector('#publishyear');
   const genre = document.querySelector('#genre');
   const author = document.querySelector('#author');
   const submit = document.querySelector('#submitbutton');
   const back = document.querySelector('#backButton');
-  back.addEventListener('click', function() {
-   backButton(form,container);
+  back.addEventListener('click', function () {
+    backButton(form, container);
   });
   submit.addEventListener('click', (event) => {
     addNewBook(form, container, author, name, publishedYear, genre, event)
   });
 };
-const formDisplay = (form,container) =>{
+const formDisplay = (form, container) => {
   form.style.display = 'block';
   container.style.display = 'none';
   check = true;
 };
-const backButton = function (form,container) {
+const backButton = function (form, container) {
   form.style.display = 'none';
   container.style.display = 'flex';
 };
@@ -269,9 +272,6 @@ const addNewBook = (form, container, author, name, publishedYear, genre, event) 
 const displayNewBookData = (newBook) => {
   let content = document.createElement('div');
   content.className = 'content';
-  // const img = document.createElement('img');
-  // img.setAttribute('src', 'src/images/default-image.jpeg');
-  // content.append(img);
   const availabialityText = document.createElement('span');
   availabialityText.innerText = 'This book is avliable';
   for (let index = 0; index < newBook.length; index++) {
@@ -295,6 +295,10 @@ const addData = (container) => {
   let bookArray = [];
   const line = csvData.split('\n');
   const keys = line[0].split(',');
+  dataIteration(bookData,bookArray,line,keys);
+};
+
+const dataIteration = (bookData,bookArray,line,keys) => {
   for (let index = 1; index < line.length; index++) {
     bookData = line[index].split(',');
     let tempObject;
@@ -312,9 +316,6 @@ const addData = (container) => {
 
 const loadData = (container, bookArray) => {
   let content = document.createElement('div');
-  //   const img = document.createElement('img');
-  // img.setAttribute('src', 'src/images/default-image.jpeg');
-  // content.append(img)
   const availabialityText = document.createElement('span');
   availabialityText.innerText = 'This book is avliable';
   content.className = 'content';
