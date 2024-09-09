@@ -1,8 +1,8 @@
 'use strict';
 let check;
-  //   const img = document.createElement('img');
-  // img.setAttribute('src', 'src/images/default-image.jpeg');
-  // content.append(img)
+//   const img = document.createElement('img');
+// img.setAttribute('src', 'src/images/default-image.jpeg');
+// content.append(img)
 let csvData = `Name,Published Year,Genre,Author
 The Lord of the Rings: The Two Towers,1954,fantasy, J.R.R. Tolkien
 The Lord of the Rings: The Fellowship of the Ring,1954,fantasy, J.R.R. Tolkien
@@ -219,7 +219,6 @@ The Wheel of Time: The Great Hunt,1990,Fantasy,Robert Jordan
 The Wheel of Time: The Dragon Reborn,1991,Fantasy,Robert Jordan
 The Wheel of Time: The Shadow Rising,1992,Fantasy,Robert Jordan`;
 const keys = ['Name', 'Published Year', 'Genre', 'Author'];
-
 document.addEventListener('DOMContentLoaded', function () {
   const container = document.getElementById('container');
   addData(container);
@@ -244,15 +243,18 @@ const newBookDetails = (container, form) => {
     addNewBook(form, container, author, name, publishedYear, genre, event)
   });
 };
+
 const formDisplay = (form, container) => {
   form.style.display = 'block';
   container.style.display = 'none';
   check = true;
 };
+
 const backButton = function (form, container) {
   form.style.display = 'none';
   container.style.display = 'flex';
 };
+
 const addNewBook = (form, container, author, name, publishedYear, genre, event) => {
   if (check) {
     check = false;
@@ -274,6 +276,13 @@ const displayNewBookData = (newBook) => {
   content.className = 'content';
   const availabialityText = document.createElement('span');
   availabialityText.innerText = 'This book is avliable';
+  newDataInserter(newBook, content);
+  content.append(availabialityText);
+  availabiality(content, availabialityText);
+  container.append(content);
+};
+
+const newDataInserter = (newBook, content) => {
   for (let index = 0; index < newBook.length; index++) {
     const pTag = document.createElement('p');
     if (keys[index] !== 'Name') {
@@ -285,9 +294,6 @@ const displayNewBookData = (newBook) => {
     content.append(pTag);
     content.style.border = '2px solid black';
   }
-  content.append(availabialityText);
-  availabiality(content, availabialityText);
-  container.append(content);
 };
 
 const addData = (container) => {
@@ -295,10 +301,10 @@ const addData = (container) => {
   let bookArray = [];
   const line = csvData.split('\n');
   const keys = line[0].split(',');
-  dataIteration(bookData,bookArray,line,keys);
+  dataIteration(bookData, bookArray, line, keys);
 };
 
-const dataIteration = (bookData,bookArray,line,keys) => {
+const dataIteration = (bookData, bookArray, line, keys) => {
   for (let index = 1; index < line.length; index++) {
     bookData = line[index].split(',');
     let tempObject;
