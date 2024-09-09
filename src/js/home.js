@@ -227,24 +227,29 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 const newBookDetails = (container, form) => {
-  form.style.display = 'block';
-  container.style.display = 'none';
+formDisplay(form,container);
   const name = document.querySelector('#name');
   const publishedYear = document.querySelector('#publishyear');
   const genre = document.querySelector('#genre');
   const author = document.querySelector('#author');
   const submit = document.querySelector('#submitbutton');
   const back = document.querySelector('#backButton');
-  check = true;
-  back.addEventListener('click', function () {
-    form.style.display = 'none';
-    container.style.display = 'flex';
+  back.addEventListener('click', function() {
+   backButton(form,container);
   });
   submit.addEventListener('click', (event) => {
     addNewBook(form, container, author, name, publishedYear, genre, event)
   });
 };
-
+const formDisplay = (form,container) =>{
+  form.style.display = 'block';
+  container.style.display = 'none';
+  check = true;
+};
+const backButton = function (form,container) {
+  form.style.display = 'none';
+  container.style.display = 'flex';
+};
 const addNewBook = (form, container, author, name, publishedYear, genre, event) => {
   if (check) {
     check = false;
