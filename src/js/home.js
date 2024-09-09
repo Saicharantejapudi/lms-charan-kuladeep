@@ -1,6 +1,5 @@
 'use strict';
 let check;
-
 let csvData = `Name,Published Year,Genre,Author
 The Lord of the Rings: The Two Towers,1954,fantasy, J.R.R. Tolkien
 The Lord of the Rings: The Fellowship of the Ring,1954,fantasy, J.R.R. Tolkien
@@ -218,8 +217,6 @@ The Wheel of Time: The Dragon Reborn,1991,Fantasy,Robert Jordan
 The Wheel of Time: The Shadow Rising,1992,Fantasy,Robert Jordan`;
 const keys = ['Name', 'Published Year', 'Genre', 'Author'];
 
-
-
 document.addEventListener('DOMContentLoaded', function () {
   const container = document.getElementById('container');
   addData(container);
@@ -245,6 +242,7 @@ const newBookDetails = (container, form) => {
   });
   submit.addEventListener('click', (event) => { addNewBook(form, container, author, name, publishedYear, genre, event) });
 };
+
 const addNewBook = (form, container, author, name, publishedYear, genre, event) => {
   if (check) {
     check = false;
@@ -283,7 +281,7 @@ const displayNewBookData = (newBook) => {
   content.append(availabialityText);
   availabiality(content, availabialityText);
   container.append(content);
-}
+};
 
 const addData = (container) => {
   let bookData = [];
@@ -313,7 +311,6 @@ content.append(img)
   const availabialityText = document.createElement('span');
   availabialityText.innerText = 'This book is avliable';
   content.className = 'content';
-  //  content.appendChild(img);
   for (let index = 0; index < bookArray.length; index++) {
     const pTag = document.createElement('p');
     pTag.innerText = bookArray[index];
@@ -323,7 +320,6 @@ content.append(img)
   content.append(availabialityText);
   availabiality(content, availabialityText);
   container.append(content);
-
 };
 
 const availabiality = function (content, availabialityText) {
@@ -348,7 +344,4 @@ const isAvailable = function (content, availabialityText, avaialbleButton) {
     availabialityText.innerText = 'This book is available';
     availabialityText.style.color = 'green';
   })
-
-
 };
-
