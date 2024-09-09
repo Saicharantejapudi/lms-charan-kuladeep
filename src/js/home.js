@@ -240,7 +240,9 @@ const newBookDetails = (container, form) => {
     form.style.display = 'none';
     container.style.display = 'flex';
   });
-  submit.addEventListener('click', (event) => { addNewBook(form, container, author, name, publishedYear, genre, event) });
+  submit.addEventListener('click', (event) => {
+    addNewBook(form, container, author, name, publishedYear, genre, event)
+  });
 };
 
 const addNewBook = (form, container, author, name, publishedYear, genre, event) => {
@@ -264,7 +266,7 @@ const displayNewBookData = (newBook) => {
   content.className = 'content';
   // const img = document.createElement('img');
   // img.setAttribute('src', 'src/images/default-image.jpeg');
-  // content.append(img)
+  // content.append(img);
   const availabialityText = document.createElement('span');
   availabialityText.innerText = 'This book is avliable';
   for (let index = 0; index < newBook.length; index++) {
