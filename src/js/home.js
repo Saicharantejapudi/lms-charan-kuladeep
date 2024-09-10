@@ -218,11 +218,13 @@ The Wheel of Time: The Shadow Rising,1992,Fantasy,Robert Jordan`;
 
 document.addEventListener('DOMContentLoaded', function () {
   const container = document.getElementById('container');
-  addData(container);
+  dataConverter(container);
   const form = document.querySelector('form');
+  const catagorizer = document.getElementById('catorigoriser');
   form.style.display = 'none';
   const addBook = document.querySelector('#addBook');
   addBook.addEventListener('click', () => { newBookDetails(container, form) });
+  catagorizer.addEventListener('click',catagorize);
 });
 
 const newBookDetails = (container, form) => {
@@ -295,7 +297,7 @@ const newDataInserter = (newBook, content) => {
   }
 };
 
-const addData = (container) => {
+const dataConverter = (container) => {
   let bookData = [];
   let bookArray = [];
   const line = csvData.split('\n');
@@ -359,4 +361,10 @@ const isAvailable = function (content, availabialityText, avaialbleButton) {
     availabialityText.innerText = 'This book is available';
     availabialityText.style.color = 'green';
   })
+};
+
+const catagorize = () => {
+  var script = document.createElement('script');
+  script.src = '/src/js/catogorise.js';
+  document.body.appendChild(script);
 };
