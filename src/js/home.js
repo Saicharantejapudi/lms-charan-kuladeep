@@ -218,13 +218,12 @@ The Wheel of Time: The Shadow Rising,1992,Fantasy,Robert Jordan`;
 
 document.addEventListener('DOMContentLoaded', function () {
   const container = document.getElementById('container');
-  dataConverter(container);
   const form = document.querySelector('form');
-  const catagorizer = document.getElementById('catorigoriser');
+  const catagorize = document.getElementById('catorigoriser');
   form.style.display = 'none';
   const addBook = document.querySelector('#addBook');
   addBook.addEventListener('click', () => { newBookDetails(container, form) });
-  catagorizer.addEventListener('click',catagorize);
+  dataConverter(container, catagorize);
 });
 
 const newBookDetails = (container, form) => {
@@ -296,12 +295,15 @@ const dataInserter = (newBook, content) => {
   }
 };
 
-const dataConverter = (container) => {
+const dataConverter = (container,catagorizer) => {
   let bookData = [];
   let bookArray = [];
   const line = csvData.split('\n');
   const keys = line[0].split(',');
   dataIteration(bookData, bookArray, line, keys);
+  catagorizer.addEventListener('click',() =>{
+    catagorize(keys)
+  });
 };
 
 const dataIteration = (bookData, bookArray, line, keys) => {
@@ -362,7 +364,10 @@ const isAvailable = function (content, availabialityRemainder, lendButton) {
   })
 };
 
-const catagorize = () => {
-console.log('hiiii');
-
+const catagorize = (keys) => {
+for(let element of keys) {
+  if(element === 'genre') {
+    
+  }
+}
 };
