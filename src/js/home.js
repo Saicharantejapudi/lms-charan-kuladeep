@@ -1,8 +1,5 @@
 'use strict';
-let check;
-//   const img = document.createElement('img');
-// img.setAttribute('src', 'src/images/default-image.jpeg');
-// content.append(img)
+
 let csvData = `Name,Published Year,Genre,Author
 The Lord of the Rings: The Two Towers,1954,fantasy, J.R.R. Tolkien
 The Lord of the Rings: The Fellowship of the Ring,1954,fantasy, J.R.R. Tolkien
@@ -218,7 +215,7 @@ The Wheel of Time: The Eye of the World,1990,Fantasy,Robert Jordan
 The Wheel of Time: The Great Hunt,1990,Fantasy,Robert Jordan
 The Wheel of Time: The Dragon Reborn,1991,Fantasy,Robert Jordan
 The Wheel of Time: The Shadow Rising,1992,Fantasy,Robert Jordan`;
-const keys = ['Name', 'Published Year', 'Genre', 'Author'];
+
 document.addEventListener('DOMContentLoaded', function () {
   const container = document.getElementById('container');
   addData(container);
@@ -229,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 const newBookDetails = (container, form) => {
-  formDisplay(form, container);
+  let check = formDisplay(form, container);
   const name = document.querySelector('#name');
   const publishedYear = document.querySelector('#publishyear');
   const genre = document.querySelector('#genre');
@@ -240,14 +237,15 @@ const newBookDetails = (container, form) => {
     backButton(form, container);
   });
   submit.addEventListener('click', (event) => {
-    addNewBook(form, container, author, name, publishedYear, genre, event)
+    addNewBook(form, container, author, name, publishedYear, genre, event, check)
   });
 };
 
 const formDisplay = (form, container) => {
   form.style.display = 'block';
   container.style.display = 'none';
-  check = true;
+  const check = true;
+  return check;
 };
 
 const backButton = function (form, container) {
@@ -255,7 +253,7 @@ const backButton = function (form, container) {
   container.style.display = 'flex';
 };
 
-const addNewBook = (form, container, author, name, publishedYear, genre, event) => {
+const addNewBook = (form, container, author, name, publishedYear, genre, event, check) => {
   if (check) {
     check = false;
     event.preventDefault();
@@ -283,15 +281,16 @@ const displayNewBookData = (newBook) => {
 };
 
 const newDataInserter = (newBook, content) => {
+  const keys = ['Name', 'Published Year', 'Genre', 'Author'];
   for (let index = 0; index < newBook.length; index++) {
-    const pTag = document.createElement('p');
+    const dataElement = document.createElement('p');
     if (keys[index] !== 'Name') {
-      pTag.innerText = keys[index] + ' : ';
-      pTag.innerText += newBook[index];
+      dataElement.innerText = keys[index] + ' : ';
+      dataElement.innerText += newBook[index];
     } else {
-      pTag.innerText = newBook[index];
+      dataElement.innerText = newBook[index];
     }
-    content.append(pTag);
+    content.append(dataElement);
     content.style.border = '2px solid black';
   }
 };
@@ -326,9 +325,9 @@ const loadData = (container, bookArray) => {
   availabialityText.innerText = 'This book is avliable';
   content.className = 'content';
   for (let index = 0; index < bookArray.length; index++) {
-    const pTag = document.createElement('p');
-    pTag.innerText = bookArray[index];
-    content.append(pTag);
+    const dataElement = document.createElement('p');
+    dataElement.innerText = bookArray[index];
+    content.append(dataElement);
     content.style.border = '2px solid black';
   }
   content.append(availabialityText);
@@ -340,7 +339,9 @@ const availabiality = function (content, availabialityText) {
   const avaialbleButton = document.createElement('button');
   avaialbleButton.className = 'avaialble';
   avaialbleButton.innerText = 'Lend';
-  avaialbleButton.addEventListener('click', function () { isAvailable(content, availabialityText, avaialbleButton) });
+  avaialbleButton.addEventListener('click', function () {
+    isAvailable(content, availabialityText, avaialbleButton)
+  });
   content.append(avaialbleButton);
 };
 
