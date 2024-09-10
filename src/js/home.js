@@ -1,14 +1,14 @@
 'use strict';
 
 let csvData = `Name,Published Year,Genre,Author
-The Lord of the Rings: The Two Towers,1954,fantasy, J.R.R. Tolkien
-The Lord of the Rings: The Fellowship of the Ring,1954,fantasy, J.R.R. Tolkien
-Harry Potter and the Sorcerer's Stone,1997,fantasy, J.K. Rowling
-Harry Potter and the Chamber of Secrets,1998,fantasy,J.K. Rowling
-1984,1949, history , George Orwell
-Animal Farm ,1945,history,  George Orwell
-Don Quixote,1605,comedy, Miguel de Cervantes
-The Three Musketeers,1844,Adventure ,Alexandre Dumas
+The Lord of the Rings: The Two Towers,1954,Fantasy, J.R.R. Tolkien
+The Lord of the Rings: The Fellowship of the Ring,1954,Fantasy, J.R.R. Tolkien
+Harry Potter and the Sorcerer's Stone,1997,Fantasy, J.K. Rowling
+Harry Potter and the Chamber of Secrets,1998,Fantasy,J.K. Rowling
+1984,1949,History,George Orwell
+Animal Farm ,1945,History,George Orwell
+Don Quixote,1605,Comedy, Miguel de Cervantes
+The Three Musketeers,1844,Adventure,Alexandre Dumas
 The Count of Monte Cristo,1844,Adventure,Alexandre Dumas 
 The Lord of the Rings: The Two Towers,1954,Fantasy,J.R.R. Tolkien
 The Three Musketeers,1844,Adventure,Alexandre Dumas
@@ -216,7 +216,13 @@ The Wheel of Time: The Great Hunt,1990,Fantasy,Robert Jordan
 The Wheel of Time: The Dragon Reborn,1991,Fantasy,Robert Jordan
 The Wheel of Time: The Shadow Rising,1992,Fantasy,Robert Jordan`;
 
+const fantasy = []; 
+const adventure = []; 
+const history = []; 
+const comedy = []; 
+
 document.addEventListener('DOMContentLoaded', function () {
+
   const container = document.getElementById('container');
   const form = document.querySelector('form');
   const catagorize = document.getElementById('catorigoriser');
@@ -295,18 +301,16 @@ const dataInserter = (newBook, content) => {
   }
 };
 
-const dataConverter = (container,catagorizer) => {
+const dataConverter = (container,catagorize) => {
   let bookData = [];
   let bookArray = [];
   const line = csvData.split('\n');
   const keys = line[0].split(',');
-  dataIteration(bookData, bookArray, line, keys);
-  catagorizer.addEventListener('click',() =>{
-    catagorize(keys)
-  });
+  dataIteration(bookData, bookArray, line, keys,catagorize);
+ 
 };
 
-const dataIteration = (bookData, bookArray, line, keys) => {
+const dataIteration = (bookData, bookArray, line, keys,catagorize) => {
   for (let index = 1; index < line.length; index++) {
     bookData = line[index].split(',');
     let tempObject;
@@ -314,12 +318,18 @@ const dataIteration = (bookData, bookArray, line, keys) => {
       if (keys[counter] === 'Name') {
         tempObject = ` ${bookData[counter]}`;
       } else {
+        if(keys[counter] === 'Genre'){ 
+          abc(bookData[counter], bookData);
+        }
         tempObject = `${keys[counter]} : ${bookData[counter]}`;
       }
       bookArray[counter] = tempObject;
     }
     loadData(container, bookArray);
   }
+  catagorize.addEventListener('click',() =>{
+    catagorizer(container);
+  });
 };
 
 const loadData = (container, bookArray) => {
@@ -364,8 +374,33 @@ const isAvailable = function (content, availabialityRemainder, lendButton) {
   })
 };
 
-const catagorize = (keys) => {
-let index = keys.indexOf('genre');
-console.log(index);
+const catagorizer = (container) => {
+  container.innerText = '';
+  const genre = [fantasy, comedy, history, adventure];
+  for(let i = 0; i< genre.length; i++) {
+    asdf(genre[i])
 
+  }
+  container.style.display = 'flex';
+};
+
+const asdf = (array) => {
+  const tempContainer = document.createElement('div');
+  for(let i = 0; i<array.length; i++) {
+    loadData(tempContainer,array[i]);
+  }
+  container.append(tempContainer);
+
+}
+
+const abc = (genre, bookData) => { 
+if(genre === 'Fantasy') {
+  fantasy.push(bookData);
+} else if(genre === 'Adventure') {
+  adventure.push(bookData);
+} else if(genre === 'Comedy') {
+  comedy.push(bookData);
+} else if(genre === 'History') {
+  history.push(bookData);
+}
 };
