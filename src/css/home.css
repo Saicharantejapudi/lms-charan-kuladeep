@@ -106,7 +106,7 @@ span {
 
 .content button{
     position: static;
-    margin-bottom: 2%;
+    margin-bottom: 3px;
     background-color: transparent;
     border: 2px solid rgb(0, 0, 0);
     border-radius: 9px;

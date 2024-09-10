@@ -239,7 +239,7 @@ const newBookDetails = (container, form) => {
     backButton(form, container);
   });
   submit.addEventListener('click', (event) => {
-    addNewBook(form, container, author, name, publishedYear, genre, event, check)
+    validateForm (form, container, author, name, publishedYear, genre, event, check)
   });
 };
 
@@ -255,7 +255,7 @@ const backButton = function (form, container) {
   container.style.display = 'flex';
 };
 
-const addNewBook = (form, container, author, name, publishedYear, genre, event, check) => {
+const validateForm  = (form, container, author, name, publishedYear, genre, event, check) => {
   if (check) {
     check = false;
     event.preventDefault();
@@ -264,25 +264,24 @@ const addNewBook = (form, container, author, name, publishedYear, genre, event, 
       return;
     }
     const newBook = [name.value, publishedYear.value, author.value, genre.value];
-    console.log(newBook);
-    displayNewBookData(newBook);
+    displayBookData(newBook);
     container.style.display = 'flex';
     form.style.display = 'none';
   }
 };
 
-const displayNewBookData = (newBook) => {
+const displayBookData = (newBook) => {
   let content = document.createElement('div');
   content.className = 'content';
-  const availabialityText = document.createElement('span');
-  availabialityText.innerText = 'This book is avliable';
-  newDataInserter(newBook, content);
-  content.append(availabialityText);
-  availabiality(content, availabialityText);
+  const availabialityRemainder = document.createElement('span');
+  availabialityRemainder.innerText = 'This book is avliable';
+  dataInserter(newBook, content);
+  content.append(availabialityRemainder);
+  availabiality(content, availabialityRemainder);
   container.append(content);
 };
 
-const newDataInserter = (newBook, content) => {
+const dataInserter = (newBook, content) => {
   const keys = ['Name', 'Published Year', 'Genre', 'Author'];
   for (let index = 0; index < newBook.length; index++) {
     const dataElement = document.createElement('p');
@@ -323,8 +322,8 @@ const dataIteration = (bookData, bookArray, line, keys) => {
 
 const loadData = (container, bookArray) => {
   let content = document.createElement('div');
-  const availabialityText = document.createElement('span');
-  availabialityText.innerText = 'This book is avliable';
+  const availabialityRemainder = document.createElement('span');
+  availabialityRemainder.innerText = 'This book is avliable';
   content.className = 'content';
   for (let index = 0; index < bookArray.length; index++) {
     const dataElement = document.createElement('p');
@@ -332,39 +331,38 @@ const loadData = (container, bookArray) => {
     content.append(dataElement);
     content.style.border = '2px solid black';
   }
-  content.append(availabialityText);
-  availabiality(content, availabialityText);
+  content.append(availabialityRemainder);
+  availabiality(content, availabialityRemainder);
   container.append(content);
 };
 
-const availabiality = function (content, availabialityText) {
-  const avaialbleButton = document.createElement('button');
-  avaialbleButton.className = 'avaialble';
-  avaialbleButton.innerText = 'Lend';
-  avaialbleButton.addEventListener('click', function () {
-    isAvailable(content, availabialityText, avaialbleButton)
+const availabiality = function (content, availabialityRemainder) {
+  const lendButton = document.createElement('button');
+  lendButton.className = 'avaialble';
+  lendButton.innerText = 'Lend';
+  lendButton.addEventListener('click', function () {
+    isAvailable(content, availabialityRemainder, lendButton)
   });
-  content.append(avaialbleButton);
+  content.append(lendButton);
 };
 
-const isAvailable = function (content, availabialityText, avaialbleButton) {
-  avaialbleButton.style.display = 'none';
+const isAvailable = function (content, availabialityRemainder, lendButton) {
+  lendButton.style.display = 'none';
   const returnButton = document.createElement('button');
   returnButton.className = 'return';
   returnButton.innerText = 'Return';
   content.append(returnButton);
-  availabialityText.innerText = 'This book is not available';
-  availabialityText.style.color = 'red';
+  availabialityRemainder.innerText = 'This book is not available';
+  availabialityRemainder.style.color = 'red';
   returnButton.addEventListener('click', function () {
     returnButton.style.display = 'none';
-    avaialbleButton.style.display = 'block';
-    availabialityText.innerText = 'This book is available';
-    availabialityText.style.color = 'green';
+    lendButton.style.display = 'block';
+    availabialityRemainder.innerText = 'This book is available';
+    availabialityRemainder.style.color = 'green';
   })
 };
 
 const catagorize = () => {
-  var script = document.createElement('script');
-  script.src = '/src/js/catogorise.js';
-  document.body.appendChild(script);
+console.log('hiiii');
+
 };
