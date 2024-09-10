@@ -365,9 +365,7 @@ const isAvailable = function (content, availabialityRemainder, lendButton) {
 };
 
 const catagorize = (keys) => {
-for(let element of keys) {
-  if(element === 'genre') {
-    
-  }
-}
+let index = keys.indexOf('genre');
+console.log(index);
+
 };
