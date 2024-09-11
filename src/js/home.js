@@ -386,8 +386,9 @@ const catagorizer = (container) => {
 
 const loadCatorizedData = (array) => {
   const tempContainer = document.createElement('div'); 
-  console.log(array.name);
-  
+  const genreHeading = document.createElement('h1');
+  genreHeading.innerText = array[0][2];
+  container.append(genreHeading)
   for (let i = 0; i < array.length; i++) {
     loadData(tempContainer, array[i]);
   }
