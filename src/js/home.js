@@ -216,10 +216,10 @@ The Wheel of Time: The Great Hunt,1990,Fantasy,Robert Jordan
 The Wheel of Time: The Dragon Reborn,1991,Fantasy,Robert Jordan
 The Wheel of Time: The Shadow Rising,1992,Fantasy,Robert Jordan`;
 
-const fantasy = []; 
-const adventure = []; 
-const history = []; 
-const comedy = []; 
+const fantasy = [];
+const adventure = [];
+const history = [];
+const comedy = [];
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -244,7 +244,7 @@ const newBookDetails = (container, form) => {
     backButton(form, container);
   });
   submit.addEventListener('click', (event) => {
-    validateForm (form, container, author, name, publishedYear, genre, event, check)
+    validateForm(form, container, author, name, publishedYear, genre, event, check)
   });
 };
 
@@ -260,7 +260,7 @@ const backButton = function (form, container) {
   container.style.display = 'flex';
 };
 
-const validateForm  = (form, container, author, name, publishedYear, genre, event, check) => {
+const validateForm = (form, container, author, name, publishedYear, genre, event, check) => {
   if (check) {
     check = false;
     event.preventDefault();
@@ -301,16 +301,16 @@ const dataInserter = (newBook, content) => {
   }
 };
 
-const dataConverter = (container,catagorize) => {
+const dataConverter = (container, catagorize) => {
   let bookData = [];
   let bookArray = [];
   const line = csvData.split('\n');
   const keys = line[0].split(',');
-  dataIteration(bookData, bookArray, line, keys,catagorize);
- 
+  dataIteration(bookData, bookArray, line, keys, catagorize);
+
 };
 
-const dataIteration = (bookData, bookArray, line, keys,catagorize) => {
+const dataIteration = (bookData, bookArray, line, keys, catagorize) => {
   for (let index = 1; index < line.length; index++) {
     bookData = line[index].split(',');
     let tempObject;
@@ -318,8 +318,8 @@ const dataIteration = (bookData, bookArray, line, keys,catagorize) => {
       if (keys[counter] === 'Name') {
         tempObject = ` ${bookData[counter]}`;
       } else {
-        if(keys[counter] === 'Genre'){ 
-          abc(bookData[counter], bookData);
+        if (keys[counter] === 'Genre') {
+          genreCheck(bookData[counter], bookData);
         }
         tempObject = `${keys[counter]} : ${bookData[counter]}`;
       }
@@ -327,7 +327,7 @@ const dataIteration = (bookData, bookArray, line, keys,catagorize) => {
     }
     loadData(container, bookArray);
   }
-  catagorize.addEventListener('click',() =>{
+  catagorize.addEventListener('click', () => {
     catagorizer(container);
   });
 };
@@ -377,30 +377,30 @@ const isAvailable = function (content, availabialityRemainder, lendButton) {
 const catagorizer = (container) => {
   container.innerText = '';
   const genre = [fantasy, comedy, history, adventure];
-  for(let i = 0; i< genre.length; i++) {
-    asdf(genre[i])
+  for (let i = 0; i < genre.length; i++) {
+    loadCatorizedData(genre[i])
 
   }
   container.style.display = 'flex';
 };
 
-const asdf = (array) => {
-  const tempContainer = document.createElement('div');
-  for(let i = 0; i<array.length; i++) {
-    loadData(tempContainer,array[i]);
+const loadCatorizedData = (array) => {
+  const tempContainer = document.createElement('div'); 
+  for (let i = 0; i < array.length; i++) {
+    loadData(tempContainer, array[i]);
   }
+  tempContainer.className = 'catorizedContent';
   container.append(tempContainer);
+};
 
-}
-
-const abc = (genre, bookData) => { 
-if(genre === 'Fantasy') {
-  fantasy.push(bookData);
-} else if(genre === 'Adventure') {
-  adventure.push(bookData);
-} else if(genre === 'Comedy') {
-  comedy.push(bookData);
-} else if(genre === 'History') {
-  history.push(bookData);
-}
+const genreCheck = (genre, bookData) => {
+  if (genre === 'Fantasy') {
+    fantasy.push(bookData);
+  } else if (genre === 'Adventure') {
+    adventure.push(bookData);
+  } else if (genre === 'Comedy') {
+    comedy.push(bookData);
+  } else if (genre === 'History') {
+    history.push(bookData);
+  }
 };
