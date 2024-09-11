@@ -228,12 +228,12 @@ document.addEventListener('DOMContentLoaded', function () {
   const catagorize = document.getElementById('catorigoriser');
   form.style.display = 'none';
   const addBook = document.querySelector('#addBook');
-  addBook.addEventListener('click', () => { newBookDetails(container, form) });
+  addBook.addEventListener('click', () => { newBookDetails(container, form, catagorize) });
   dataConverter(container, catagorize);
 });
 
-const newBookDetails = (container, form) => {
-  let check = formDisplay(form, container);
+const newBookDetails = (container, form, catagorize) => {
+  let check = formDisplay(form, container, catagorize);
   const name = document.querySelector('#name');
   const publishedYear = document.querySelector('#publishyear');
   const genre = document.querySelector('#genre');
@@ -241,23 +241,25 @@ const newBookDetails = (container, form) => {
   const submit = document.querySelector('#submitbutton');
   const back = document.querySelector('#backButton');
   back.addEventListener('click', function () {
-    backButton(form, container);
+    backButton(form, container, catagorize);
   });
   submit.addEventListener('click', (event) => {
     validateForm(form, container, author, name, publishedYear, genre, event, check)
   });
 };
 
-const formDisplay = (form, container) => {
+const formDisplay = (form, container, catagorize) => {
   form.style.display = 'block';
   container.style.display = 'none';
+  catagorize.disabled = true;
   const check = true;
   return check;
 };
 
-const backButton = function (form, container) {
+const backButton = function (form, container, catagorize) {
   form.style.display = 'none';
   container.style.display = 'flex';
+  catagorize.disabled = false;
 };
 
 const validateForm = (form, container, author, name, publishedYear, genre, event, check) => {
@@ -329,6 +331,7 @@ const dataIteration = (bookData, bookArray, line, keys, catagorize) => {
   }
   catagorize.addEventListener('click', () => {
     catagorizer(container);
+    catagorize.disabled = true;
   });
 };
 
@@ -377,20 +380,25 @@ const isAvailable = function (content, availabialityRemainder, lendButton) {
 const catagorizer = (container) => {
   container.innerText = '';
   const genre = [fantasy, comedy, history, adventure];
-  for (let i = 0; i < genre.length; i++) {
-    loadCatorizedData(genre[i])
-
+  for (let index = 0; index < genre.length; index++) {
+    loadCatorizedData(genre[index]);
   }
   container.style.display = 'flex';
 };
 
 const loadCatorizedData = (array) => {
-  const tempContainer = document.createElement('div'); 
+  const tempContainer = document.createElement('div');
   const genreHeading = document.createElement('h1');
+  const keys = ['Name', 'Published Year', 'Genre', 'Author'];
   genreHeading.innerText = array[0][2];
   container.append(genreHeading)
-  for (let i = 0; i < array.length; i++) {
-    loadData(tempContainer, array[i]);
+  for (let index = 0; index < array.length; index++) {
+    for (let innerIndex = 0; innerIndex < array[index].length; innerIndex++) {
+      if (keys[innerIndex] !== 'Name') {
+        array[index][innerIndex] = keys[innerIndex] + ' : ' + array[index][innerIndex];
+      }
+    }
+    loadData(tempContainer, array[index]);
   }
   tempContainer.className = 'catorizedContent';
   container.append(tempContainer);
