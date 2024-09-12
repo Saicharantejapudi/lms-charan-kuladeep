@@ -227,6 +227,19 @@ window.onload = function () {
     newBookDetails(container, form, catagorize, check)
   });
   dataConverter(container, catagorize);
+  const array = Array.from(container.children)
+  array.sort();
+  let tempHolder = [];
+  for( let index =0 ; index< array.length;index++){
+  abc(array[index],index,tempHolder);
+  }
+
+};
+
+const abc = (array,index,tempHolder) => {
+  const genre = array.querySelector('#genre');
+  let temp = genre.innerText.replace('Genre : ', '');
+  
 };
 
 const newBookDetails = (container, form, catagorize, check) => {
@@ -320,7 +333,7 @@ const dataIteration = (bookData, fullDataOfBook, line, keys, catagorize) => {
       }
       fullDataOfBook[counter] = tempObject;
     }
-    loadData(container, fullDataOfBook);
+    loadData(container, fullDataOfBook, keys);
   }
   catagorize.addEventListener('click', () => {
     catagorizer(container, line, keys);
@@ -329,13 +342,17 @@ const dataIteration = (bookData, fullDataOfBook, line, keys, catagorize) => {
   });
 };
 
-const loadData = (container, fullDataOfBook) => {
+const loadData = (container, fullDataOfBook, keys) => {
   let content = document.createElement('div');
   const availabialityRemainder = document.createElement('span');
   availabialityRemainder.innerText = 'This book is avliable';
   content.className = 'content';
+  let genreIndex = keys.indexOf('Genre');
   for (let index = 0; index < fullDataOfBook.length; index++) {
     const dataElement = document.createElement('p');
+    if (index === genreIndex) {
+      dataElement.id = 'genre';
+    }
     dataElement.innerText = fullDataOfBook[index];
     content.append(dataElement);
     content.style.border = '2px solid black';
