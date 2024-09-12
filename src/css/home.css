@@ -43,9 +43,9 @@ header {
     flex-direction: row !important;
     flex-wrap: wrap !important;
 }
-.container {
-    padding-top: 6%;
-    margin-left: 3%;
+.catorisedContainer {
+    border: 2px solid black;
+    padding-top: 3%;
     overflow: auto !important;
     display: flex;
     flex-direction: row !important;
