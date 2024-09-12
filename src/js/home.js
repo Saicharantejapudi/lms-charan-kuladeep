@@ -1,15 +1,6 @@
 'use strict';
 
 let csvData = `Name,Published Year,Genre,Author
-The Lord of the Rings: The Two Towers,1954,Fantasy, J.R.R. Tolkien
-The Lord of the Rings: The Fellowship of the Ring,1954,Fantasy, J.R.R. Tolkien
-Harry Potter and the Sorcerer's Stone,1997,Fantasy, J.K. Rowling
-Harry Potter and the Chamber of Secrets,1998,Fantasy,J.K. Rowling
-1984,1949,History,George Orwell
-Animal Farm ,1945,History,George Orwell
-Don Quixote,1605,Comedy, Miguel de Cervantes
-The Three Musketeers,1844,Adventure,Alexandre Dumas
-The Count of Monte Cristo,1844,Adventure,Alexandre Dumas 
 The Lord of the Rings: The Two Towers,1954,Fantasy,J.R.R. Tolkien
 The Three Musketeers,1844,Adventure,Alexandre Dumas
 The Count of Monte Cristo,1844,Adventure,Alexandre Dumas
@@ -227,20 +218,38 @@ window.onload = function () {
     newBookDetails(container, form, catagorize, check)
   });
   dataConverter(container, catagorize);
-  const array = Array.from(container.children)
-  array.sort();
-  let tempHolder = [];
-  for( let index =0 ; index< array.length;index++){
-  abc(array[index],index,tempHolder);
-  }
-
 };
 
-const abc = (array,index,tempHolder) => {
+const abc = (array, container) => {
+  let tempHolder = [];
+  for( let index = 0 ; index < array.length; index++){
+    const genre = array[index].querySelector('#genre');
+  let temp = genre.innerText.replace('Genre : ', '');
+  if(tempHolder[index] !== temp) {
+    tempHolder[index] = temp;
+  }
+  }
+  tempHolder = [...new Set(tempHolder)].sort();
+  console.log(tempHolder);
+  for(let index = 0; index <tempHolder.length; index++) {
+    const div = document.createElement('div');
+    div.id = tempHolder[index];
+    div.className = 'container';
+    div.style.display = 'flex';
+    container.append(div);
+  }
+  for(let index = 0; index <array.length; index++) {
+    yu(array[index]);
+  }
+};
+
+const yu = (array) => {
+  console.log(array)
   const genre = array.querySelector('#genre');
   let temp = genre.innerText.replace('Genre : ', '');
-  
-};
+  const con = document.getElementById(temp);
+  con.append(array)
+}
 
 const newBookDetails = (container, form, catagorize, check) => {
   const name = document.querySelector('#name');
@@ -335,11 +344,11 @@ const dataIteration = (bookData, fullDataOfBook, line, keys, catagorize) => {
     }
     loadData(container, fullDataOfBook, keys);
   }
-  catagorize.addEventListener('click', () => {
-    catagorizer(container, line, keys);
-    catagorize.disabled = true;
-
-  });
+  catagorize.addEventListener('click' , () =>{
+    const array = Array.from(container.children)
+    array.sort();
+    abc(array, container)
+    });
 };
 
 const loadData = (container, fullDataOfBook, keys) => {
@@ -386,53 +395,4 @@ const isAvailable = function (content, availabialityRemainder, lendButton) {
     availabialityRemainder.innerText = 'This book is available';
     availabialityRemainder.style.color = 'green';
   })
-};
-
-const catagorizer = (container, line, keys) => {
-  container.innerText = '';
-  let genreIndex = keys.indexOf('Genre');
-  let bookData = [];
-  let genre = [];
-  for (let index = 1; index < line.length; index++) {
-    bookData = line[index].split(',');
-    if (genre[index] !== bookData[genreIndex]) {
-      genre[index] = bookData[genreIndex];
-    }
-  }
-  genre = [...new Set(genre)];
-  genre.shift();
-  genre.sort();
-  loadCatorizedData(genre, line, genreIndex, container, keys);
-};
-
-const loadCatorizedData = (genre, line, genreIndex, container, keys) => {
-  let bookData = [];
-  let catorizedData = Array(genre.length).fill().map(() => []);
-  for (let index = 1; index < line.length; index++) {
-    bookData = line[index].split(',');
-    for (let innerIndex = 0; innerIndex < genre.length; innerIndex++) {
-      if (genre[innerIndex] === bookData[genreIndex]) {
-        catorizedData[innerIndex].push(bookData);
-      }
-    }
-  }
-  for (let index = 0; index < genre.length; index++) {
-    for (let innerIndex = 0; innerIndex < catorizedData[index].length; innerIndex++) {
-      iterateCatorizeData(container, catorizedData[index][innerIndex], keys);
-    }
-  }
-};
-
-const iterateCatorizeData = (container, bookData, keys) => {
-  let fullDataOfBook = [];
-  let tempObject;
-  for (let counter = 0; counter < bookData.length; counter++) {
-    if (keys[counter] === 'Name') {
-      tempObject = ` ${bookData[counter]}`;
-    } else {
-      tempObject = `${keys[counter]} : ${bookData[counter]}`;
-    }
-    fullDataOfBook[counter] = tempObject;
-  }
-  loadData(container, fullDataOfBook);
 };
