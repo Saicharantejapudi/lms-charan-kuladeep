@@ -39,15 +39,17 @@ header {
 }
 .catorisedContainer {
     border: 2px solid black;
-    padding-top: 3%;
+    padding-top: 1%;
     overflow: auto !important;
     display: flex;
     flex-direction: row !important;
     flex-wrap: wrap !important;
+    margin-bottom: 50px;
 }
 
 .catorisedContainer h1{
-    align-self: first baseline;
+  display: block;
+  margin-right: 80%;
 }
 #addBook {
     position: fixed;

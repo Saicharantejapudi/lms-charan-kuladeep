@@ -220,22 +220,20 @@ window.onload = function () {
   dataConverter(container, catagorize);
 };
 
-const catorigoriser = (array, container) => {
+const catorigoriser = (content, container) => {
   let temporaryHolder = [];
-  for (let index = 0; index < array.length; index++) {
-    const genre = array[index].querySelector('#genre');
-    if (genre.textContent !== null) {
-      let temp = genre.textContent.replace('Genre : ', '');
-      if (temporaryHolder[index] !== temp) {
-        temporaryHolder[index] = temp;
+  for (let index = 0; index < content.length; index++) {
+    const genre = content[index].querySelector('#genre');
+      let temporaryElement = genre.innerText.replace('Genre : ', '');
+      if (temporaryHolder[index] !== temporaryElement) {
+        temporaryHolder[index] = temporaryElement;
       }
-    }
   }
   temporaryHolder = [...new Set(temporaryHolder)].sort();
-  createCatorisedDiv(temporaryHolder,array);
+  createCatorisedDiv(temporaryHolder, content);
 };
 
-const createCatorisedDiv = (temporaryHolder,array) => {
+const createCatorisedDiv = (temporaryHolder, content) => {
   for (let index = 0; index < temporaryHolder.length; index++) {
     const div = document.createElement('div');
     const genreHeading = document.createElement('h1');
@@ -246,16 +244,16 @@ const createCatorisedDiv = (temporaryHolder,array) => {
     div.style.display = 'flex';
     container.append(div);
   }
-  for (let index = 0; index < array.length; index++) {
-    catorisedData(array[index]);
+  for (let index = 0; index < content.length; index++) {
+    catorisedData(content[index]);
   }
 };
 
-const catorisedData = (array) => {
-  const genre = array.querySelector('#genre');
-  let temp = genre.innerText.replace('Genre : ', '');
-  const con = document.getElementById(temp);
-  con.append(array)
+const catorisedData = (content) => {
+  const genre = content.querySelector('#genre');
+  let temporaryElement = genre.innerText.replace('Genre : ', '');
+  const con = document.getElementById(temporaryElement);
+  con.append(content)
 }
 
 const newBookDetails = (container, form, catagorize, check) => {
@@ -303,10 +301,10 @@ const validateForm = (form, container, name, publishedYear, author, genre, check
   }
 };
 
-const newDataInserter = (newBook, content, catagorize) => {
+const newDataInserter = (newBook, container, catagorize) => {
   const line = csvData.split('\n');
   const keys = line[0].split(',');
-  dataIteration(newBook, keys, catagorize);
+  dataIteration(newBook, keys, catagorize, container);
 };
 
 const dataConverter = (container, catagorize) => {
@@ -315,11 +313,11 @@ const dataConverter = (container, catagorize) => {
   const keys = line[0].split(',');
   for (let index = 1; index < line.length; index++) {
     bookData = line[index].split(',');
-    dataIteration(bookData, keys, catagorize);
+    dataIteration(bookData, keys, catagorize, container);
   }
 };
 
-const dataIteration = (bookData, keys, catagorize) => {
+const dataIteration = (bookData, keys, catagorize, container) => {
   let fullDataOfBook = [];
   let tempObject;
   for (let counter = 0; counter < bookData.length; counter++) {
@@ -332,9 +330,9 @@ const dataIteration = (bookData, keys, catagorize) => {
   }
   loadData(container, fullDataOfBook, keys);
   catagorize.addEventListener('click', () => {
-    const array = Array.from(container.children)
-    array.sort();
-    catorigoriser(array, container);
+    const content = Array.from(container.children)
+    content.sort();
+    catorigoriser(content, container);
   });
 };
 
