@@ -221,27 +221,33 @@ window.onload = function () {
 };
 
 const catorigoriser = (array, container) => {
-  let tempHolder = [];
+  let temporaryHolder = [];
   for (let index = 0; index < array.length; index++) {
     const genre = array[index].querySelector('#genre');
-    let temp = genre.textContent.replace('Genre : ', '');
-    if (tempHolder[index] !== temp) {
-      tempHolder[index] = temp;
+    if (genre.textContent !== null) {
+      let temp = genre.textContent.replace('Genre : ', '');
+      if (temporaryHolder[index] !== temp) {
+        temporaryHolder[index] = temp;
+      }
     }
   }
-  tempHolder = [...new Set(tempHolder)].sort();
-  for (let index = 0; index < tempHolder.length; index++) {
+  temporaryHolder = [...new Set(temporaryHolder)].sort();
+  createCatorisedDiv(temporaryHolder,array);
+};
+
+const createCatorisedDiv = (temporaryHolder,array) => {
+  for (let index = 0; index < temporaryHolder.length; index++) {
     const div = document.createElement('div');
     const genreHeading = document.createElement('h1');
-    genreHeading.textContent = tempHolder[index];
-    div.id = tempHolder[index];
+    genreHeading.textContent = temporaryHolder[index];
+    div.id = temporaryHolder[index];
     div.append(genreHeading);
     div.className = 'catorisedContainer';
     div.style.display = 'flex';
     container.append(div);
   }
   for (let index = 0; index < array.length; index++) {
-     catorisedData(array[index]);
+    catorisedData(array[index]);
   }
 };
 
@@ -263,9 +269,7 @@ const newBookDetails = (container, form, catagorize, check) => {
     backButton(form, container, catagorize);
   });
   submit.addEventListener('click', (event) => {
-    check = validateForm(form, container, name, publishedYear, author, genre, check, event, catagorize);
-    container.style.display = 'flex';
-    form.style.display = 'none';
+    validateForm(form, container, name, publishedYear, author, genre, check, event, catagorize);
   });
 };
 
@@ -294,6 +298,8 @@ const validateForm = (form, container, name, publishedYear, author, genre, check
     name.value = '', publishedYear.value = '', author.value = '', genre.value = '';
     catagorize.disabled = false;
     newDataInserter(newBook, container, catagorize);
+    container.style.display = 'flex';
+    form.style.display = 'none';
   }
 };
 
