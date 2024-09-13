@@ -210,12 +210,12 @@ The Wheel of Time: The Shadow Rising,1992,Fantasy,Robert Jordan`;
 window.onload = function () {
   const container = document.getElementById('container');
   const form = document.querySelector('form');
-  const catagorize = document.getElementById('catorigoriser');
   form.style.display = 'none';
+  const catagorize = document.getElementById('catorigoriser');
   const addBook = document.querySelector('#addBook');
   addBook.addEventListener('click', () => {
     let check = formDisplay(form, container, catagorize);
-    newBookDetails(container, form, catagorize, check)
+    newBookDetails(container, form, catagorize, check);
   });
   dataConverter(container, catagorize);
 };
@@ -224,7 +224,7 @@ const catorigoriser = (array, container) => {
   let tempHolder = [];
   for (let index = 0; index < array.length; index++) {
     const genre = array[index].querySelector('#genre');
-    let temp = genre.innerText.replace('Genre : ', '');
+    let temp = genre.textContent.replace('Genre : ', '');
     if (tempHolder[index] !== temp) {
       tempHolder[index] = temp;
     }
@@ -236,13 +236,12 @@ const catorigoriser = (array, container) => {
     genreHeading.textContent = tempHolder[index];
     div.id = tempHolder[index];
     div.append(genreHeading);
-    div.append('\n')
     div.className = 'catorisedContainer';
     div.style.display = 'flex';
     container.append(div);
   }
   for (let index = 0; index < array.length; index++) {
-    catorisedData(array[index]);
+     catorisedData(array[index]);
   }
 };
 
@@ -264,9 +263,9 @@ const newBookDetails = (container, form, catagorize, check) => {
     backButton(form, container, catagorize);
   });
   submit.addEventListener('click', (event) => {
-    if (check) {
-      check = validateForm(form, container, author, name, publishedYear, genre, event, check);
-    }
+    check = validateForm(form, container, name, publishedYear, author, genre, check, event, catagorize);
+    container.style.display = 'flex';
+    form.style.display = 'none';
   });
 };
 
@@ -283,7 +282,7 @@ const backButton = function (form, container, catagorize) {
   catagorize.disabled = false;
 };
 
-const validateForm = (form, container, author, name, publishedYear, genre, event, check) => {
+const validateForm = (form, container, name, publishedYear, author, genre, check, event, catagorize) => {
   if (check) {
     check = false;
     event.preventDefault();
@@ -291,74 +290,45 @@ const validateForm = (form, container, author, name, publishedYear, genre, event
       alert('Please fill in all fields');
       return;
     }
-    const newBook = [name.value, publishedYear.value, author.value, genre.value];
+    const newBook = [name.value, publishedYear.value, genre.value, author.value];
     name.value = '', publishedYear.value = '', author.value = '', genre.value = '';
-    
-    displayBookData(newBook);
-    container.style.display = 'flex';
-    form.style.display = 'none';
-    //catorigoriser(newBook,container);
+    catagorize.disabled = false;
+    newDataInserter(newBook, container, catagorize);
   }
-  return check;
 };
 
-const displayBookData = (newBook) => {
-  let content = document.createElement('div');
-  content.className = 'content';
-  const availabialityRemainder = document.createElement('span');
-  availabialityRemainder.innerText = 'This book is avliable';
-  dataInserter(newBook, content);
-  content.append(availabialityRemainder);
-  availabiality(content, availabialityRemainder);
-  container.append(content);
-};
-
-const dataInserter = (newBook, content) => {
+const newDataInserter = (newBook, content, catagorize) => {
   const line = csvData.split('\n');
   const keys = line[0].split(',');
-  for (let index = 0; index < newBook.length; index++) {
-    const dataElement = document.createElement('p');
-    if (keys[index] !== 'Name') {
-      dataElement.innerText = keys[index] + ' : ';
-      dataElement.innerText += newBook[index];
-    } else if(keys[index] === 'Genre'){
-      dataElement.id = 'genre';
-    }
-     else {
-      dataElement.innerText = newBook[index];
-    }
-    content.append(dataElement);
-    content.style.border = '2px solid black';
-  }
+  dataIteration(newBook, keys, catagorize);
 };
 
 const dataConverter = (container, catagorize) => {
   let bookData = [];
-  let fullDataOfBook = [];
   const line = csvData.split('\n');
   const keys = line[0].split(',');
-  dataIteration(bookData, fullDataOfBook, line, keys, catagorize);
-
-};
-
-const dataIteration = (bookData, fullDataOfBook, line, keys, catagorize) => {
   for (let index = 1; index < line.length; index++) {
     bookData = line[index].split(',');
-    let tempObject;
-    for (let counter = 0; counter < bookData.length; counter++) {
-      if (keys[counter] === 'Name') {
-        tempObject = ` ${bookData[counter]}`;
-      } else {
-        tempObject = `${keys[counter]} : ${bookData[counter]}`;
-      }
-      fullDataOfBook[counter] = tempObject;
-    }
-    loadData(container, fullDataOfBook, keys);
+    dataIteration(bookData, keys, catagorize);
   }
+};
+
+const dataIteration = (bookData, keys, catagorize) => {
+  let fullDataOfBook = [];
+  let tempObject;
+  for (let counter = 0; counter < bookData.length; counter++) {
+    if (keys[counter] === 'Name') {
+      tempObject = ` ${bookData[counter]}`;
+    } else {
+      tempObject = `${keys[counter]} : ${bookData[counter]}`;
+    }
+    fullDataOfBook[counter] = tempObject;
+  }
+  loadData(container, fullDataOfBook, keys);
   catagorize.addEventListener('click', () => {
     const array = Array.from(container.children)
     array.sort();
-    catorigoriser(array, container)
+    catorigoriser(array, container);
   });
 };
 
@@ -375,7 +345,6 @@ const loadData = (container, fullDataOfBook, keys) => {
     }
     dataElement.innerText = fullDataOfBook[index];
     content.append(dataElement);
-    content.style.border = '2px solid black';
   }
   content.append(availabialityRemainder);
   availabiality(content, availabialityRemainder);

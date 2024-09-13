@@ -11,15 +11,9 @@
         font-weight: bolder;
         font-size: larger;
     }
-
-    border-color: green;
+    border: 2px solid black;
     color: rgb(11, 11, 11);
     background-color: rgb(249, 248, 248);
-
-    /* img {
-        position: static;
-        left: 19%;
-    } */
 }
 
 
@@ -52,6 +46,9 @@ header {
     flex-wrap: wrap !important;
 }
 
+.catorisedContainer h1{
+    align-self: first baseline;
+}
 #addBook {
     position: fixed;
     right: 5%;
