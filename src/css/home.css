@@ -63,6 +63,9 @@ header {
     font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
+#addBook:disabled{
+    cursor: not-allowed;
+}
 form {
     margin-top: 15%;
     margin-left: 35%;

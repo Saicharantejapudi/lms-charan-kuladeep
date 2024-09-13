@@ -346,6 +346,9 @@ const catagorizeEvent = (catagorize, container) => {
   catagorize.addEventListener('click', () => {
     const books = Array.from(container.children)
     catorigoriser(books, container,temporaryHolder);
+    const addButton = document.getElementById('addBook');
+    addBook.disabled = true;
+   
   });
 }
 
@@ -385,16 +388,4 @@ const catorisedData = (book) => {
   let temporaryElement = genre.innerText.replace('Genre : ', '');
   const GenreContainer = document.getElementById(temporaryElement);
   GenreContainer.appendChild(book)
-}
-
-
-
-
-
-
-
-
-
-
-
-
+};
