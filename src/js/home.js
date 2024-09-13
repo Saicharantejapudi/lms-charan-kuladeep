@@ -220,41 +220,49 @@ window.onload = function () {
   dataConverter(container, catagorize);
 };
 
-const catorigoriser = (content, container) => {
-  let temporaryHolder = [];
-  for (let index = 0; index < content.length; index++) {
-    const genre = content[index].querySelector('#genre');
-      let temporaryElement = genre.innerText.replace('Genre : ', '');
-      if (temporaryHolder[index] !== temporaryElement) {
-        temporaryHolder[index] = temporaryElement;
-      }
-  }
-  temporaryHolder = [...new Set(temporaryHolder)].sort();
-  createCatorisedDiv(temporaryHolder, content);
-};
-
-const createCatorisedDiv = (temporaryHolder, content) => {
-  for (let index = 0; index < temporaryHolder.length; index++) {
-    const div = document.createElement('div');
-    const genreHeading = document.createElement('h1');
-    genreHeading.textContent = temporaryHolder[index];
-    div.id = temporaryHolder[index];
-    div.append(genreHeading);
-    div.className = 'catorisedContainer';
-    div.style.display = 'flex';
-    container.append(div);
-  }
-  for (let index = 0; index < content.length; index++) {
-    catorisedData(content[index]);
+const dataConverter = (container, catagorize) => {
+  let bookData = [];
+  const line = csvData.split('\n');
+  const keys = line[0].split(',');
+  for (let index = 1; index < line.length; index++) {
+    bookData = line[index].split(',');
+    dataIteration(bookData, keys, catagorize, container);
   }
 };
 
-const catorisedData = (content) => {
-  const genre = content.querySelector('#genre');
-  let temporaryElement = genre.innerText.replace('Genre : ', '');
-  const con = document.getElementById(temporaryElement);
-  con.append(content)
-}
+const dataIteration = (bookData, keys, catagorize, container) => {
+  let fullDataOfBook = [];
+  let tempObject;
+  for (let counter = 0; counter < bookData.length; counter++) {
+    if (keys[counter] === 'Name') {
+      tempObject = ` ${bookData[counter]}`;
+    } else {
+      tempObject = `${keys[counter]} : ${bookData[counter]}`;
+    }
+    fullDataOfBook[counter] = tempObject;
+  }
+  loadData(container, fullDataOfBook, keys, catagorize);
+};
+
+const loadData = (container, fullDataOfBook, keys, catagorize) => {
+  let content = document.createElement('div');
+  const availabialityRemainder = document.createElement('span');
+  availabialityRemainder.innerText = 'This book is avliable';
+  content.className = 'content';
+  let genreIndex = keys.indexOf('Genre');
+  for (let index = 0; index < fullDataOfBook.length; index++) {
+    const dataElement = document.createElement('p');
+    if (index === genreIndex) {
+      dataElement.id = 'genre';
+    }
+    dataElement.innerText = fullDataOfBook[index];
+    content.append(dataElement);
+  }
+  content.append(availabialityRemainder);
+  availabiality(content, availabialityRemainder);
+  container.append(content);
+  catagorizeEvent(catagorize, container);
+};
 
 const newBookDetails = (container, form, catagorize, check) => {
   const name = document.querySelector('#name');
@@ -269,6 +277,12 @@ const newBookDetails = (container, form, catagorize, check) => {
   submit.addEventListener('click', (event) => {
     validateForm(form, container, name, publishedYear, author, genre, check, event, catagorize);
   });
+};
+
+const newDataInserter = (newBook, container, catagorize) => {
+  const line = csvData.split('\n');
+  const keys = line[0].split(',');
+  dataIteration(newBook, keys, catagorize, container);
 };
 
 const formDisplay = (form, container, catagorize) => {
@@ -301,60 +315,6 @@ const validateForm = (form, container, name, publishedYear, author, genre, check
   }
 };
 
-const newDataInserter = (newBook, container, catagorize) => {
-  const line = csvData.split('\n');
-  const keys = line[0].split(',');
-  dataIteration(newBook, keys, catagorize, container);
-};
-
-const dataConverter = (container, catagorize) => {
-  let bookData = [];
-  const line = csvData.split('\n');
-  const keys = line[0].split(',');
-  for (let index = 1; index < line.length; index++) {
-    bookData = line[index].split(',');
-    dataIteration(bookData, keys, catagorize, container);
-  }
-};
-
-const dataIteration = (bookData, keys, catagorize, container) => {
-  let fullDataOfBook = [];
-  let tempObject;
-  for (let counter = 0; counter < bookData.length; counter++) {
-    if (keys[counter] === 'Name') {
-      tempObject = ` ${bookData[counter]}`;
-    } else {
-      tempObject = `${keys[counter]} : ${bookData[counter]}`;
-    }
-    fullDataOfBook[counter] = tempObject;
-  }
-  loadData(container, fullDataOfBook, keys);
-  catagorize.addEventListener('click', () => {
-    const content = Array.from(container.children)
-    content.sort();
-    catorigoriser(content, container);
-  });
-};
-
-const loadData = (container, fullDataOfBook, keys) => {
-  let content = document.createElement('div');
-  const availabialityRemainder = document.createElement('span');
-  availabialityRemainder.innerText = 'This book is avliable';
-  content.className = 'content';
-  let genreIndex = keys.indexOf('Genre');
-  for (let index = 0; index < fullDataOfBook.length; index++) {
-    const dataElement = document.createElement('p');
-    if (index === genreIndex) {
-      dataElement.id = 'genre';
-    }
-    dataElement.innerText = fullDataOfBook[index];
-    content.append(dataElement);
-  }
-  content.append(availabialityRemainder);
-  availabiality(content, availabialityRemainder);
-  container.append(content);
-};
-
 const availabiality = function (content, availabialityRemainder) {
   const lendButton = document.createElement('button');
   lendButton.className = 'avaialble';
@@ -380,3 +340,61 @@ const isAvailable = function (content, availabialityRemainder, lendButton) {
     availabialityRemainder.style.color = 'green';
   })
 };
+
+const catagorizeEvent = (catagorize, container) => {
+  let temporaryHolder = [];
+  catagorize.addEventListener('click', () => {
+    const books = Array.from(container.children)
+    catorigoriser(books, container,temporaryHolder);
+  });
+}
+
+const catorigoriser = (books, container, temporaryHolder) => {
+  for(let index = 0 ; index <temporaryHolder.length;index++) {
+    console.log(document.getElementById(temporaryHolder[index]));
+  }
+  for (let index = 0; index < books.length; index++) {
+    const genre = books[index].querySelector('#genre');
+      let temporaryElement = genre.innerText.replace('Genre : ', '');
+      if (temporaryHolder[index] !== temporaryElement) {
+        temporaryHolder[index] = temporaryElement;
+      }
+  }
+  temporaryHolder = [...new Set(temporaryHolder)].sort();
+  createCatorisedDiv(temporaryHolder, books);
+};
+
+const createCatorisedDiv = (temporaryHolder, books) => {
+  for (let index = 0; index < temporaryHolder.length; index++) {
+    const div = document.createElement('div');
+    const genreHeading = document.createElement('h1');
+    genreHeading.textContent = temporaryHolder[index];
+    div.id = temporaryHolder[index];
+    div.append(genreHeading);
+    div.className = 'catorisedContainer';
+    div.style.display = 'flex';
+    document.body.append(div);
+  }
+  for (let index = 0; index < books.length; index++) {
+    catorisedData(books[index]);
+  }
+};
+
+const catorisedData = (book) => {
+  const genre = book.querySelector('#genre');
+  let temporaryElement = genre.innerText.replace('Genre : ', '');
+  const GenreContainer = document.getElementById(temporaryElement);
+  GenreContainer.appendChild(book)
+}
+
+
+
+
+
+
+
+
+
+
+
+
