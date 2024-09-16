@@ -354,7 +354,7 @@ const catorigoriser = (books, container, temporaryHolder) => {
     console.log(document.getElementById(temporaryHolder[index]));
   }
   for (let index = 0; index < books.length; index++) {
-    const genre = books[index].querySelector('#genre');
+    const genre = books[index].querySelector('#Genre');
       let temporaryElement = genre.innerText.replace('Genre : ', '');
       if (temporaryHolder[index] !== temporaryElement) {
         temporaryHolder[index] = temporaryElement;
@@ -381,7 +381,7 @@ const createCatorisedDiv = (temporaryHolder, books) => {
 };
 
 const catorisedData = (book) => {
-  const genre = book.querySelector('#genre');
+  const genre = book.querySelector('#Genre');
   let temporaryElement = genre.innerText.replace('Genre : ', '');
   const GenreContainer = document.getElementById(temporaryElement);
   GenreContainer.appendChild(book)
