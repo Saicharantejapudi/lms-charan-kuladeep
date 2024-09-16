@@ -219,7 +219,7 @@ window.onload = function () {
   });
   dataConverter(container, catagorize);
 };
-
+// requirement one
 const dataConverter = (container, catagorize) => {
   let bookData = [];
   const line = csvData.split('\n');
@@ -249,12 +249,9 @@ const loadData = (container, fullDataOfBook, keys, catagorize) => {
   const availabialityRemainder = document.createElement('span');
   availabialityRemainder.innerText = 'This book is avliable';
   content.className = 'content';
-  let genreIndex = keys.indexOf('Genre');
   for (let index = 0; index < fullDataOfBook.length; index++) {
     const dataElement = document.createElement('p');
-    if (index === genreIndex) {
-      dataElement.id = 'genre';
-    }
+    dataElement.id = keys[index];
     dataElement.innerText = fullDataOfBook[index];
     content.append(dataElement);
   }
@@ -263,7 +260,7 @@ const loadData = (container, fullDataOfBook, keys, catagorize) => {
   container.append(content);
   catagorizeEvent(catagorize, container);
 };
-
+// requirement two
 const newBookDetails = (container, form, catagorize, check) => {
   const name = document.querySelector('#name');
   const publishedYear = document.querySelector('#publishyear');
@@ -307,14 +304,14 @@ const validateForm = (form, container, name, publishedYear, author, genre, check
       return;
     }
     const newBook = [name.value, publishedYear.value, genre.value, author.value];
-    name.value = '', publishedYear.value = '', author.value = '', genre.value = '';
+    form.reset();
     catagorize.disabled = false;
     newDataInserter(newBook, container, catagorize);
     container.style.display = 'flex';
     form.style.display = 'none';
   }
 };
-
+// requirement three
 const availabiality = function (content, availabialityRemainder) {
   const lendButton = document.createElement('button');
   lendButton.className = 'avaialble';
@@ -340,7 +337,7 @@ const isAvailable = function (content, availabialityRemainder, lendButton) {
     availabialityRemainder.style.color = 'green';
   })
 };
-
+//requrement four
 const catagorizeEvent = (catagorize, container) => {
   let temporaryHolder = [];
   catagorize.addEventListener('click', () => {
