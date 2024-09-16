@@ -218,6 +218,7 @@ window.onload = function () {
     newBookDetails(container, form, catagorize, check);
   });
   dataConverter(container, catagorize);
+  catagorizeEvent(catagorize);
 };
 // requirement one
 const dataConverter = (container, catagorize) => {
@@ -258,7 +259,7 @@ const loadData = (container, fullDataOfBook, keys, catagorize) => {
   content.append(availabialityRemainder);
   availabiality(content, availabialityRemainder);
   container.append(content);
-  catagorizeEvent(catagorize, container);
+  //catagorizeEvent(catagorize, container);
 };
 // requirement two
 const newBookDetails = (container, form, catagorize, check) => {
@@ -338,24 +339,24 @@ const isAvailable = function (content, availabialityRemainder, lendButton) {
   })
 };
 //requrement four
-const catagorizeEvent = (catagorize, container) => {
+const catagorizeEvent = (catagorize) => {
   let temporaryHolder = [];
   catagorize.addEventListener('click', () => {
-    // const books = Array.from(container.children)
-    // catorigoriser(books, container,temporaryHolder);
-    // const addButton = document.getElementById('addBook');
-    // addBook.disabled = true;
+     const books = document.querySelectorAll('.content');
+     const addButton = document.getElementById('addBook');
+     addBook.disabled = true;
     const catList = document.querySelector('.buttonList');
     catList.style.display = 'block';
     const closeCatList = document.getElementById('closeCatList');
     closeCatList.addEventListener('click',()=>{
       catList.style.display = 'none';
     });
+    catorigoriser(books,temporaryHolder);
   });
 
 };
 
-const catorigoriser = (books, container, temporaryHolder) => {
+const catorigoriser = (books, temporaryHolder) => {
   for(let index = 0 ; index <temporaryHolder.length;index++) {
     console.log(document.getElementById(temporaryHolder[index]));
   }
