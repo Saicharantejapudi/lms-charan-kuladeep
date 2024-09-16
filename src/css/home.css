@@ -7,10 +7,12 @@
     border-radius: 3%;
     width: 20%;
     aspect-ratio: 1;
+
     p:nth-child(1) {
         font-weight: bolder;
         font-size: larger;
     }
+
     border: 2px solid black;
     color: rgb(11, 11, 11);
     background-color: rgb(249, 248, 248);
@@ -37,6 +39,7 @@ header {
     flex-direction: row !important;
     flex-wrap: wrap !important;
 }
+
 .catorisedContainer {
     border: 2px solid black;
     padding-top: 1%;
@@ -47,10 +50,11 @@ header {
     margin-bottom: 50px;
 }
 
-.catorisedContainer h1{
-  display: block;
-  margin-right: 80%;
+.catorisedContainer h1 {
+    display: block;
+    margin-right: 80%;
 }
+
 #addBook {
     position: fixed;
     right: 5%;
@@ -60,24 +64,26 @@ header {
     font-size: larger;
     color: rgb(0, 0, 0);
     border-radius: 9px;
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
-#addBook:disabled{
+#addBook:disabled {
     cursor: not-allowed;
 }
+
 form {
     margin-top: 15%;
     margin-left: 35%;
     width: 30%;
 
-    input{
+    input {
         margin: 2%;
     }
-    label{
-     margin: 2%;
-     font-weight: bold;
-     font-size: 20px;
+
+    label {
+        margin: 2%;
+        font-weight: bold;
+        font-size: 20px;
     }
 
     top:10%;
@@ -140,7 +146,7 @@ span {
     border-bottom: 2px solid black;
 }
 
-#catorigoriser{
+#catorigoriser {
     position: fixed;
     left: 5%;
     top: 5%;
@@ -149,8 +155,51 @@ span {
     font-size: larger;
     color: rgb(0, 0, 0);
     border-radius: 9px;
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
-#catorigoriser:disabled{
-    cursor:not-allowed;
+
+#catorigoriser:disabled {
+    cursor: not-allowed;
+}
+
+.buttonList {
+    border: 2px solid black;
+    background-color: antiquewhite;
+    list-style: none;
+    line-height: 20px;
+    position: absolute;
+    padding: 5px;
+    top: 30px;
+    left: 13%;
+    display: none;
+}
+
+.buttonList li {
+    margin-bottom: 5px;
+}
+
+.buttonList li button {
+    width: 100%;
+    background-color: rgb(255, 255, 255);
+    border: 2px solid rgb(6, 6, 6);
+    font-size: larger;
+    color: rgb(0, 0, 0);
+    border-radius: 9px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.buttonList #closeCatList {
+    width: 20%;
+    position: relative;
+    left: 80%;
+    margin-bottom: 10px;
+}
+
+.buttonList #closeCatList:hover {
+    background-color: red;
+}
+
+.buttonList li button:hover {
+    background-color: black;
+    color: white;
 }

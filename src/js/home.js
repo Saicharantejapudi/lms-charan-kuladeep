@@ -341,21 +341,27 @@ const isAvailable = function (content, availabialityRemainder, lendButton) {
 const catagorizeEvent = (catagorize, container) => {
   let temporaryHolder = [];
   catagorize.addEventListener('click', () => {
-    const books = Array.from(container.children)
-    catorigoriser(books, container,temporaryHolder);
-    const addButton = document.getElementById('addBook');
-    addBook.disabled = true;
-   
+    // const books = Array.from(container.children)
+    // catorigoriser(books, container,temporaryHolder);
+    // const addButton = document.getElementById('addBook');
+    // addBook.disabled = true;
+    const catList = document.querySelector('.buttonList');
+    catList.style.display = 'block';
+    const closeCatList = document.getElementById('closeCatList');
+    closeCatList.addEventListener('click',()=>{
+      catList.style.display = 'none';
+    });
   });
-}
+
+};
 
 const catorigoriser = (books, container, temporaryHolder) => {
   for(let index = 0 ; index <temporaryHolder.length;index++) {
     console.log(document.getElementById(temporaryHolder[index]));
   }
   for (let index = 0; index < books.length; index++) {
-    const genre = books[index].querySelector('#Genre');
-      let temporaryElement = genre.innerText.replace('Genre : ', '');
+    const genre = books[index].querySelector('#Author');
+      let temporaryElement = genre.innerText.replace('Author : ', '');
       if (temporaryHolder[index] !== temporaryElement) {
         temporaryHolder[index] = temporaryElement;
       }
@@ -381,8 +387,8 @@ const createCatorisedDiv = (temporaryHolder, books) => {
 };
 
 const catorisedData = (book) => {
-  const genre = book.querySelector('#Genre');
-  let temporaryElement = genre.innerText.replace('Genre : ', '');
+  const genre = book.querySelector('#Author');
+  let temporaryElement = genre.innerText.replace('Author : ', '');
   const GenreContainer = document.getElementById(temporaryElement);
   GenreContainer.appendChild(book)
 };
