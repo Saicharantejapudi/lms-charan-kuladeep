@@ -370,12 +370,12 @@ const callButtonsEvent = (eventButtons, catList, books, temporaryHolder, contain
 };
 
 const clearPreviousDiv = (catContainer, catContent) => {
- const removeContainer = document.getElementsByClassName('catorisedContainer');
+ const removeContainer = document.querySelectorAll('.catorisedContainer');
  for(let index = 0;index<removeContainer.length;index++){
   const array = Array.from(removeContainer[index].children);
-  if(array.length === 1){
-     removeContainer[index].style.display = 'none';
-  } 
+  if(array.length === 1) {
+   catContainer.removeChild(removeContainer[index]);
+  }
  }
 };
 
