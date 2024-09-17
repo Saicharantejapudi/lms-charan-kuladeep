@@ -217,6 +217,7 @@ window.onload = function () {
     let check = formDisplay(form, container, catagorize);
     newBookDetails(container, form, catagorize, check);
   });
+  home.addEventListener('click',()=>{homeEventHandler(container)});
   dataConverter(container, catagorize);
   catagorizeEvent(catagorize);
   callCatButton(container);
@@ -346,6 +347,8 @@ const catagorizeEvent = (catagorize) => {
     const closeCatList = document.getElementById('closeCatList');
     closeCatList.addEventListener('click', () => {
       catList.style.display = 'none';
+      const addBook = document.getElementById('addBook');
+      addBook.disabled = false;
     });
   });
 };
@@ -364,10 +367,26 @@ const callButtonsEvent = (eventButtons, catList, books, temporaryHolder, contain
       container.style.display = 'none';
       catList.style.display = 'none';
       const catContent = eventButtons[index].innerText;
+      const addBook = document.getElementById('addBook');
+      addBook.disabled = true;
       categoriser(books, temporaryHolder, catContent);
     });
   }
 };
+
+ const homeEventHandler  = (contao) =>{
+  const home = document.getElementById('home');
+  const uncatContent = document.querySelectorAll('.content');
+    for(let index = 0 ;index< uncatContent.length;index++){
+      container.append(uncatContent[index]);
+    }
+   container.style.display = 'flex';
+   catContainer.style.display = 'none';
+   const closeBtnList = document.querySelector('.buttonList');
+   closeBtnList.style.display = 'none';
+   const addBook = document.getElementById('addBook');
+    addBook.disabled = false;
+ };
 
 const clearPreviousDiv = (catContainer, catContent) => {
  const removeContainer = document.querySelectorAll('.catorisedContainer');
@@ -401,6 +420,7 @@ const createCatorisedDiv = (temporaryHolder, books, catContent) => {
     div.classList.add('catorisedContainer', `${catContent}`);
     div.style.display = 'flex';
     const catContainer = document.getElementById('catContainer');
+    catContainer.style.display = 'flex';
     catContainer.append(div);
   }
   for (let index = 0; index < books.length; index++) {

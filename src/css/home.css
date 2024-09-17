@@ -32,7 +32,7 @@ header {
 }
 
 #container {
-    padding-top: 6%;
+    margin-top: 6%;
     margin-left: 3%;
     overflow: auto !important;
     display: flex;
@@ -40,12 +40,17 @@ header {
     flex-wrap: wrap !important;
 }
 #catContainer{
-    padding-top: 6%;
+    margin-top: 6%;
     margin-left: 1.5%;
+    /* overflow: auto !important; */
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap !important;
 }
 .catorisedContainer {
     border: 2px solid black;
     padding-top: 1%;
+    height: max-content;
     overflow: auto !important;
     display: flex;
     flex-direction: row !important;
@@ -54,8 +59,11 @@ header {
 }
 
 .catorisedContainer h1 {
-    display: block;
-    margin-right: 80%;
+    display:inline-block;
+    margin-left: 45%;
+    margin-right: 30%;
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
 #addBook {
