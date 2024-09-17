@@ -1,6 +1,6 @@
 'use strict';
 
-let csvData = `Name,Published Year,Genre,Author
+let csvData = `Name,PublishedYear,Genre,Author
 The Lord of the Rings: The Two Towers,1954,Fantasy,J.R.R. Tolkien
 The Three Musketeers,1844,Adventure,Alexandre Dumas
 The Count of Monte Cristo,1844,Adventure,Alexandre Dumas
@@ -211,7 +211,7 @@ window.onload = function () {
   const container = document.getElementById('container');
   const form = document.querySelector('form');
   form.style.display = 'none';
-  const catagorize = document.getElementById('catorigoriser');
+  const catagorize = document.getElementById('categoriser');
   const addBook = document.querySelector('#addBook');
   addBook.addEventListener('click', () => {
     let check = formDisplay(form, container, catagorize);
@@ -259,7 +259,6 @@ const loadData = (container, fullDataOfBook, keys, catagorize) => {
   content.append(availabialityRemainder);
   availabiality(content, availabialityRemainder);
   container.append(content);
-  //catagorizeEvent(catagorize, container);
 };
 // requirement two
 const newBookDetails = (container, form, catagorize, check) => {
@@ -342,36 +341,38 @@ const isAvailable = function (content, availabialityRemainder, lendButton) {
 const catagorizeEvent = (catagorize) => {
   let temporaryHolder = [];
   catagorize.addEventListener('click', () => {
-     const books = document.querySelectorAll('.content');
-     const addButton = document.getElementById('addBook');
-     addBook.disabled = true;
+    const books = document.querySelectorAll('.content');
     const catList = document.querySelector('.buttonList');
     catList.style.display = 'block';
     const closeCatList = document.getElementById('closeCatList');
-    closeCatList.addEventListener('click',()=>{
+    closeCatList.addEventListener('click', () => {
       catList.style.display = 'none';
     });
-    catorigoriser(books,temporaryHolder);
-  });
+    const charan = document.getElementsByClassName('catButtons');
+    for (let index = 0; index < charan.length; index++) {
+      charan[index].addEventListener('click', () => {
+        catList.style.display = 'none';
+          const catContent = charan[index].innerText;
+          categoriser(books, temporaryHolder,catContent);
+      });
+    }
 
+  });
 };
 
-const catorigoriser = (books, temporaryHolder) => {
-  for(let index = 0 ; index <temporaryHolder.length;index++) {
-    console.log(document.getElementById(temporaryHolder[index]));
-  }
+const categoriser = (books, temporaryHolder,catContent) => {
   for (let index = 0; index < books.length; index++) {
-    const genre = books[index].querySelector('#Author');
-      let temporaryElement = genre.innerText.replace('Author : ', '');
-      if (temporaryHolder[index] !== temporaryElement) {
-        temporaryHolder[index] = temporaryElement;
-      }
+    const catagorizeElement = books[index].querySelector(`${'#'}${catContent}`);
+   let temporaryElement = catagorizeElement.innerText.replace(`${catContent+' : '}`,'');
+    if (temporaryHolder[index] !== temporaryElement) {
+      temporaryHolder[index] = temporaryElement;
+    }
   }
   temporaryHolder = [...new Set(temporaryHolder)].sort();
-  createCatorisedDiv(temporaryHolder, books);
+  createCatorisedDiv(temporaryHolder, books,catContent);
 };
 
-const createCatorisedDiv = (temporaryHolder, books) => {
+const createCatorisedDiv = (temporaryHolder, books,catContent) => {
   for (let index = 0; index < temporaryHolder.length; index++) {
     const div = document.createElement('div');
     const genreHeading = document.createElement('h1');
@@ -383,13 +384,14 @@ const createCatorisedDiv = (temporaryHolder, books) => {
     document.body.append(div);
   }
   for (let index = 0; index < books.length; index++) {
-    catorisedData(books[index]);
+    catorisedData(books[index],catContent);
   }
 };
 
-const catorisedData = (book) => {
-  const genre = book.querySelector('#Author');
-  let temporaryElement = genre.innerText.replace('Author : ', '');
+const catorisedData = (book,catContent) => {
+  console.log(book);
+  const catagorizeElement = book.querySelector(`${'#'}${catContent}`);
+  let temporaryElement = catagorizeElement.innerText.replace(`${catContent+' : '}`,'');
   const GenreContainer = document.getElementById(temporaryElement);
   GenreContainer.appendChild(book)
 };

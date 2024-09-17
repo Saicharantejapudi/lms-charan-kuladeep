@@ -146,7 +146,7 @@ span {
     border-bottom: 2px solid black;
 }
 
-#catorigoriser {
+#categoriser {
     position: fixed;
     left: 5%;
     top: 5%;
@@ -158,7 +158,7 @@ span {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
-#catorigoriser:disabled {
+#categoriser:disabled {
     cursor: not-allowed;
 }
 
