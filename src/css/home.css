@@ -39,7 +39,10 @@ header {
     flex-direction: row !important;
     flex-wrap: wrap !important;
 }
-
+#catContainer{
+    padding-top: 6%;
+    margin-left: 1.5%;
+}
 .catorisedContainer {
     border: 2px solid black;
     padding-top: 1%;

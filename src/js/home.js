@@ -219,6 +219,7 @@ window.onload = function () {
   });
   dataConverter(container, catagorize);
   catagorizeEvent(catagorize);
+  callCatButton(container);
 };
 // requirement one
 const dataConverter = (container, catagorize) => {
@@ -339,59 +340,78 @@ const isAvailable = function (content, availabialityRemainder, lendButton) {
 };
 //requrement four
 const catagorizeEvent = (catagorize) => {
-  let temporaryHolder = [];
   catagorize.addEventListener('click', () => {
-    const books = document.querySelectorAll('.content');
     const catList = document.querySelector('.buttonList');
     catList.style.display = 'block';
     const closeCatList = document.getElementById('closeCatList');
     closeCatList.addEventListener('click', () => {
       catList.style.display = 'none';
     });
-    const charan = document.getElementsByClassName('catButtons');
-    for (let index = 0; index < charan.length; index++) {
-      charan[index].addEventListener('click', () => {
-        catList.style.display = 'none';
-          const catContent = charan[index].innerText;
-          categoriser(books, temporaryHolder,catContent);
-      });
-    }
-
   });
 };
 
-const categoriser = (books, temporaryHolder,catContent) => {
+const callCatButton = (container) => {
+  let temporaryHolder = [];
+  const books = document.querySelectorAll('.content');
+  const catList = document.querySelector('.buttonList');
+  const eventButtons = document.getElementsByClassName('catButtons');
+  callButtonsEvent(eventButtons, catList, books, temporaryHolder, container);
+};
+
+const callButtonsEvent = (eventButtons, catList, books, temporaryHolder, container) => {
+  for (let index = 0; index < eventButtons.length; index++) {
+    eventButtons[index].addEventListener('click', () => {
+      container.style.display = 'none';
+      catList.style.display = 'none';
+      const catContent = eventButtons[index].innerText;
+      categoriser(books, temporaryHolder, catContent);
+    });
+  }
+};
+
+const clearPreviousDiv = (catContainer, catContent) => {
+ const removeContainer = document.getElementsByClassName('catorisedContainer');
+ for(let index = 0;index<removeContainer.length;index++){
+  const array = Array.from(removeContainer[index].children);
+  if(array.length === 1){
+     removeContainer[index].style.display = 'none';
+  } 
+ }
+};
+
+const categoriser = (books, temporaryHolder, catContent) => {
   for (let index = 0; index < books.length; index++) {
     const catagorizeElement = books[index].querySelector(`${'#'}${catContent}`);
-   let temporaryElement = catagorizeElement.innerText.replace(`${catContent+' : '}`,'');
+    let temporaryElement = catagorizeElement.innerText.replace(`${catContent + ' : '}`, '');
     if (temporaryHolder[index] !== temporaryElement) {
       temporaryHolder[index] = temporaryElement;
     }
   }
   temporaryHolder = [...new Set(temporaryHolder)].sort();
-  createCatorisedDiv(temporaryHolder, books,catContent);
+  createCatorisedDiv(temporaryHolder, books, catContent);
 };
 
-const createCatorisedDiv = (temporaryHolder, books,catContent) => {
+const createCatorisedDiv = (temporaryHolder, books, catContent) => {
   for (let index = 0; index < temporaryHolder.length; index++) {
     const div = document.createElement('div');
     const genreHeading = document.createElement('h1');
     genreHeading.textContent = temporaryHolder[index];
     div.id = temporaryHolder[index];
     div.append(genreHeading);
-    div.className = 'catorisedContainer';
+    div.classList.add('catorisedContainer', `${catContent}`);
     div.style.display = 'flex';
-    document.body.append(div);
+    const catContainer = document.getElementById('catContainer');
+    catContainer.append(div);
   }
   for (let index = 0; index < books.length; index++) {
-    catorisedData(books[index],catContent);
+    catorisedData(books[index], catContent);
   }
+  clearPreviousDiv(catContainer, catContent);
 };
 
-const catorisedData = (book,catContent) => {
-  console.log(book);
+const catorisedData = (book, catContent) => {
   const catagorizeElement = book.querySelector(`${'#'}${catContent}`);
-  let temporaryElement = catagorizeElement.innerText.replace(`${catContent+' : '}`,'');
+  let temporaryElement = catagorizeElement.innerText.replace(`${catContent + ' : '}`, '');
   const GenreContainer = document.getElementById(temporaryElement);
   GenreContainer.appendChild(book)
 };
