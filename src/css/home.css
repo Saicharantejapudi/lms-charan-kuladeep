@@ -39,7 +39,8 @@ header {
     flex-direction: row !important;
     flex-wrap: wrap !important;
 }
-#catContainer{
+
+#catContainer {
     margin-top: 6%;
     margin-left: 1.5%;
     /* overflow: auto !important; */
@@ -47,6 +48,7 @@ header {
     flex-direction: column;
     flex-wrap: wrap !important;
 }
+
 .catorisedContainer {
     border: 2px solid black;
     padding-top: 1%;
@@ -59,7 +61,7 @@ header {
 }
 
 .catorisedContainer h1 {
-    display:inline-block;
+    display: inline-block;
     margin-left: 45%;
     margin-right: 30%;
     margin-top: 0;
@@ -182,6 +184,7 @@ span {
     padding: 5px;
     top: 30px;
     left: 13%;
+    width: 10%;
     display: none;
 }
 
